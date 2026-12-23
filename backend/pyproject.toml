@@ -1,0 +1,82 @@
+[project]
+name = "ragbench-backend"
+version = "0.1.0"
+description = "RAGBench - RAG Evaluation & Benchmarking Platform (backend)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "alembic>=1.20.1",
+    "charset-normalizer>=3.5.3",
+    "chromadb>=1.5.9",
+    "fastapi>=0.168.3",
+    "fastembed>=0.10.0",
+    "google-genai>=1.20.0",
+    "groq>=1.7.0",
+    "httpx>=0.29.0",
+    "langchain-text-splitters>=1.2.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "pymupdf>=2.3",
+    "python-docx>=1.2.0",
+    "python-multipart>=0.0.37",
+    "pyyaml>=6.0.5",
+    "seaborn>=0.13.2",
+    "sentence-transformers>=6.3.0",
+    "sqlalchemy>=2.1.10",
+    "structlog>=26.1.0",
+    "tenacity>=9.2.1",
+    "tiktoken>=0.14.0",
+    "torch>=2.16.0",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[tool.uv]
+package = false
+
+# CPU-only PyTorch by default (sentence-transformers, cross-encoder). To use CUDA, point
+# torch at a CUDA index (e.g. https://download.pytorch.org/whl/cu126) and set
+# RAGBENCH_EMBEDDING_DEVICE=cuda. The app never falls back between devices silently.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Real APIs / model downloads are opt-in: `-m live` or `-m models` (a later -m wins).
+addopts = "-ra --strict-markers -m 'not live and not models'"
+markers = [
+    "live: tests that call real external APIs (deselected by default; run with -m live)",
+    "models: tests that download/load real local models (deselected; run with -m models)",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning:chromadb.*",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.File", "fastapi.Form"]
+
+[tool.ruff.lint.per-file-ignores]
+"alembic/versions/*" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "tests"]
+known-third-party = ["alembic"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+]

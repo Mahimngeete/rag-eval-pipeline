@@ -1,0 +1,56 @@
+# Model catalog. The UI and API offer ONLY what is listed here; edit freely.
+# Model identifiers change over time - verify availability with your provider.
+# Unavailable providers (missing key, disabled) are reported, never replaced by another model.
+
+llm:
+  # Groq: checked against this account's model list on 2026-12-23 (llama-3.3-70b-versatile
+  # and llama-3.1-8b-instant now return model_not_found).
+  - provider: groq
+    model: openai/gpt-oss-120b
+    label: GPT-OSS 120B (Groq)
+    params:
+      reasoning_effort: low   # reasoning tokens count against max_tokens
+  - provider: groq
+    model: openai/gpt-oss-20b
+    label: GPT-OSS 20B (Groq)
+    params:
+      reasoning_effort: low
+  - provider: groq
+    model: qwen/qwen3.8-27b
+    label: Qwen3.8 27B (Groq)
+    params:
+      reasoning_format: hidden   # never put <think> text into the answer
+  # Gemini: gemini-2.5-flash is no longer offered to new users (HTTP 404); Google names
+  # gemini-3.5-flash-lite as its replacement. Not yet live-verified here.
+  - provider: gemini
+    model: gemini-3.5-flash-lite
+    label: Gemini 3.5 Flash-Lite
+    params:
+      thinking_budget: 0   # thinking tokens would otherwise consume max_tokens
+
+embedding:
+  - provider: fastembed
+    model: BAAI/bge-small-en-v1.5
+    dimension: 384
+    label: BGE small v1.5 (FastEmbed, local)
+  - provider: sentence_transformers
+    model: sentence-transformers/all-MiniLM-L6-v2
+    dimension: 384
+    label: all-MiniLM-L6-v2 (local)
+  - provider: gemini
+    model: gemini-embedding-001
+    dimension: 768
+    label: Gemini Embedding (768-d)
+    params:
+      output_dimensionality: 768
+
+reranker:
+  - provider: cross_encoder
+    model: cross-encoder/ms-marco-MiniLM-L-6-v2
+    label: MS MARCO MiniLM L6 cross-encoder
+
+defaults:
+  llm: groq/openai/gpt-oss-120b
+  embedding: fastembed/BAAI/bge-small-en-v1.5
+  judge: gemini/gemini-3.5-flash-lite
+  reranker: cross_encoder/cross-encoder/ms-marco-MiniLM-L-6-v2

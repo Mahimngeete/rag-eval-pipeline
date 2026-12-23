@@ -1,0 +1,396 @@
+{
+  "q01": {
+    "15": {
+      "grade": 3,
+      "quote": "Learning Rate 0.0001 0.0001"
+    }
+  },
+  "q02": {
+    "15": {
+      "grade": 3,
+      "quote": "Batch Size 32 32"
+    }
+  },
+  "q03": {
+    "15": {
+      "grade": 3,
+      "quote": "Epochs 10 10"
+    }
+  },
+  "q04": {
+    "14": {
+      "grade": 3,
+      "quote": "performed using the Adam optimizer"
+    },
+    "15": {
+      "grade": 3,
+      "quote": "Optimizer Adam Adam"
+    }
+  },
+  "q05": {
+    "14": {
+      "grade": 3,
+      "quote": "using the Cross-Entropy Loss"
+    },
+    "15": {
+      "grade": 3,
+      "quote": "Loss Function Cross-Entropy"
+    }
+  },
+  "q06": {
+    "11": {
+      "grade": 3,
+      "quote": "resized to a fixed resolution of 224"
+    },
+    "15": {
+      "grade": 3,
+      "quote": "Input Resolution 224"
+    }
+  },
+  "q07": {
+    "1": {
+      "grade": 3,
+      "quote": "70:15:15 ratio"
+    },
+    "9": {
+      "grade": 3,
+      "quote": "70:15:15 ratio"
+    },
+    "11": {
+      "grade": 3,
+      "quote": "Training Set: 70%"
+    },
+    "15": {
+      "grade": 3,
+      "quote": "Dataset Split 70:15:15"
+    }
+  },
+  "q08": {
+    "6": {
+      "grade": 3,
+      "quote": "approximately 550,000 annotated"
+    },
+    "11": {
+      "grade": 3,
+      "quote": "approximately 550,000 annotated"
+    }
+  },
+  "q09": {
+    "6": {
+      "grade": 3,
+      "quote": "spanning 18 gesture categories"
+    }
+  },
+  "q10": {
+    "12": {
+      "grade": 3,
+      "quote": "Random Horizontal Flip"
+    }
+  },
+  "q11": {
+    "12": {
+      "grade": 3,
+      "quote": "No augmentation was applied to the validation"
+    }
+  },
+  "q12": {
+    "18": {
+      "grade": 3,
+      "quote": "peace and peace_inverted"
+    }
+  },
+  "q13": {
+    "1": {
+      "grade": 2,
+      "quote": "an accuracy of 93.72%, precision"
+    },
+    "9": {
+      "grade": 2,
+      "quote": "accuracy of 93.72% compared with 92.52%"
+    },
+    "16": {
+      "grade": 3,
+      "quote": "1.20 percentage points higher"
+    },
+    "21": {
+      "grade": 2,
+      "quote": "accuracy of 93.72%, precision"
+    },
+    "23": {
+      "grade": 2,
+      "quote": "accuracy of 93.72%, precision"
+    }
+  },
+  "q14": {
+    "1": {
+      "grade": 3,
+      "quote": "F1-score of 92.51%"
+    },
+    "16": {
+      "grade": 3,
+      "quote": "Swin Transformer 92.52 92.64 92.52 92.51"
+    },
+    "21": {
+      "grade": 3,
+      "quote": "F1-score of 92.51%"
+    },
+    "23": {
+      "grade": 3,
+      "quote": "F1-score of 92.51%"
+    }
+  },
+  "q15": {
+    "21": {
+      "grade": 3,
+      "quote": "Lightweight VGG16-RF 99.98"
+    }
+  },
+  "q16": {
+    "21": {
+      "grade": 3,
+      "quote": "SVM 93.40"
+    }
+  },
+  "q17": {
+    "8": {
+      "grade": 1,
+      "quote": "make objective comparisons across studies difficult"
+    },
+    "21": {
+      "grade": 3,
+      "quote": "different datasets, gesture categories, acquisition conditions"
+    }
+  },
+  "q18": {
+    "21": {
+      "grade": 3,
+      "quote": "NR denotes that the corresponding evaluation metric was not reported"
+    }
+  },
+  "q19": {
+    "24": {
+      "grade": 3,
+      "quote": "only two deep learning architectures were investigated"
+    }
+  },
+  "q20": {
+    "24": {
+      "grade": 3,
+      "quote": "processing continuous video streams"
+    }
+  },
+  "q21": {
+    "22": {
+      "grade": 1,
+      "quote": "Lower computational complexity"
+    },
+    "23": {
+      "grade": 3,
+      "quote": "suitable for resource-constrained"
+    }
+  },
+  "q22": {
+    "6": {
+      "grade": 3,
+      "quote": "progressively shifts window boundaries"
+    },
+    "13": {
+      "grade": 3,
+      "quote": "progressively shifts window boundaries"
+    }
+  },
+  "q23": {
+    "13": {
+      "grade": 3,
+      "quote": "Attention(Q, K, V ) = Softmax"
+    }
+  },
+  "q24": {
+    "3": {
+      "grade": 3,
+      "quote": "mitigating vanishing gradient problems"
+    },
+    "5": {
+      "grade": 2,
+      "quote": "facilitate the training of substantially deeper"
+    },
+    "12": {
+      "grade": 3,
+      "quote": "efficient gradient propagation during training"
+    }
+  },
+  "q25": {
+    "4": {
+      "grade": 3,
+      "quote": "Histogram of Oriented Gradients"
+    }
+  },
+  "q26": {
+    "3": {
+      "grade": 3,
+      "quote": "struggled under variations in illumination"
+    },
+    "4": {
+      "grade": 3,
+      "quote": "highly sensitive to illumination changes"
+    },
+    "7": {
+      "grade": 2,
+      "quote": "struggle in complex real-world environments"
+    }
+  },
+  "q27": {
+    "1": {
+      "grade": 3,
+      "quote": "Maulana Azad National Institute of Technology"
+    }
+  },
+  "q28": {
+    "1": {
+      "grade": 3,
+      "quote": "Medi-Caps University"
+    }
+  },
+  "q29": {
+    "5": {
+      "grade": 3,
+      "quote": "high-density surface electromyography"
+    },
+    "8": {
+      "grade": 2,
+      "quote": "HD-sEMG"
+    },
+    "24": {
+      "grade": 3,
+      "quote": "High-Density Surface EMG Signals"
+    }
+  },
+  "q30": {
+    "5": {
+      "grade": 3,
+      "quote": "weaker inductive biases compared with CNNs"
+    },
+    "6": {
+      "grade": 2,
+      "quote": "fine-tuned on relatively small datasets"
+    }
+  },
+  "q31": {
+    "11": {
+      "grade": 3,
+      "quote": "normalized using ImageNet normalization"
+    },
+    "12": {
+      "grade": 2,
+      "quote": "represents the mean pixel value"
+    }
+  },
+  "q32": {
+    "12": {
+      "grade": 3,
+      "quote": "Normalization improves numerical stability"
+    }
+  },
+  "q33": {
+    "14": {
+      "grade": 3,
+      "quote": "Faster convergence"
+    },
+    "23": {
+      "grade": 2,
+      "quote": "improve training efficiency and generalization capability"
+    }
+  },
+  "q34": {
+    "14": {
+      "grade": 3,
+      "quote": "achieving the highest validation accuracy was retained"
+    }
+  },
+  "q35": {
+    "10": {
+      "grade": 2,
+      "quote": "modified to accommodate the 17 gesture classes"
+    },
+    "13": {
+      "grade": 3,
+      "quote": "containing 17 output neurons"
+    },
+    "14": {
+      "grade": 3,
+      "quote": "containing 17 output neurons"
+    }
+  },
+  "q36": {
+    "9": {
+      "grade": 3,
+      "quote": "1. Dataset Preparation"
+    }
+  },
+  "q37": {
+    "2": {
+      "grade": 3,
+      "quote": "Healthcare applications employ gesture recognition"
+    }
+  },
+  "q38": {
+    "2": {
+      "grade": 3,
+      "quote": "astronaut-assistance systems"
+    }
+  },
+  "q39": {
+    "17": {
+      "grade": 3,
+      "quote": "suggests minimal overfitting"
+    },
+    "18": {
+      "grade": 2,
+      "quote": "absence of significant divergence"
+    }
+  },
+  "q40": {
+    "20": {
+      "grade": 3,
+      "quote": "convergence rate appears slightly slower"
+    }
+  },
+  "q41": {
+    "15": {
+      "grade": 3,
+      "quote": "Recall = (7) TP + FN"
+    }
+  },
+  "q42": {
+    "8": {
+      "grade": 2,
+      "quote": "often require larger datasets and greater computational resources"
+    },
+    "22": {
+      "grade": 3,
+      "quote": "Greater dependence on large-scale training datasets"
+    }
+  },
+  "q43": {
+    "15": {
+      "grade": 3,
+      "quote": "Hardware Platform NVIDIA CUDA GPU"
+    }
+  },
+  "q44": {
+    "8": {
+      "grade": 3,
+      "quote": "Dosovitskiy"
+    },
+    "24": {
+      "grade": 2,
+      "quote": "Dosovitskiy"
+    }
+  },
+  "q45": {
+    "25": {
+      "grade": 3,
+      "quote": "FSM Context-Aware Model. IEEE Access"
+    }
+  }
+}

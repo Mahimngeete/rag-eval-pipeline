@@ -1,0 +1,738 @@
+{
+  "questions": [
+    {
+      "question": "How many days of paid annual leave do full-time employees get?",
+      "expected_answer": "27 days a year, plus public holidays.",
+      "relevant": [
+        {
+          "document_id": "employee-handbook.pdf",
+          "pages": [
+            2
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "lookup",
+      "external_id": "s01"
+    },
+    {
+      "question": "Can I keep holidays I did not use this year?",
+      "expected_answer": "Yes, up to five days, to be taken before the end of March.",
+      "relevant": [
+        {
+          "document_id": "employee-handbook.pdf",
+          "pages": [
+            2
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "paraphrase",
+      "external_id": "s02"
+    },
+    {
+      "question": "How far ahead must I ask for a two-week holiday?",
+      "expected_answer": "Six weeks, because it is longer than five days.",
+      "relevant": [
+        {
+          "document_id": "employee-handbook.pdf",
+          "pages": [
+            2
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "paraphrase",
+      "external_id": "s03"
+    },
+    {
+      "question": "How many extra leave days can be bought?",
+      "expected_answer": "Up to four additional days a year.",
+      "relevant": [
+        {
+          "document_id": "employee-handbook.pdf",
+          "pages": [
+            2
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "lookup",
+      "external_id": "s04"
+    },
+    {
+      "question": "When do I need a doctor's note?",
+      "expected_answer": "From the fourth calendar day of illness.",
+      "relevant": [
+        {
+          "document_id": "employee-handbook.pdf",
+          "pages": [
+            3
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "lookup",
+      "external_id": "s05"
+    },
+    {
+      "question": "How much time off do people get when they have a baby?",
+      "expected_answer": "18 weeks of fully paid leave.",
+      "relevant": [
+        {
+          "document_id": "employee-handbook.pdf",
+          "pages": [
+            3
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "paraphrase",
+      "external_id": "s06"
+    },
+    {
+      "question": "What are the core hours?",
+      "expected_answer": "10:00 to 15:00.",
+      "relevant": [
+        {
+          "document_id": "employee-handbook.pdf",
+          "pages": [
+            1
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "lookup",
+      "external_id": "s07"
+    },
+    {
+      "question": "How is overtime compensated?",
+      "expected_answer": "As time off at one and a half times the hours worked, used within three months.",
+      "relevant": [
+        {
+          "document_id": "employee-handbook.pdf",
+          "pages": [
+            1
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "lookup",
+      "external_id": "s08"
+    },
+    {
+      "question": "How many days a week can office staff work remotely?",
+      "expected_answer": "Up to three.",
+      "relevant": [
+        {
+          "document_id": "employee-handbook.pdf",
+          "pages": [
+            4
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "lookup",
+      "external_id": "s09"
+    },
+    {
+      "question": "My laptop was stolen. What should I do?",
+      "expected_answer": "Report it to the IT desk within 24 hours.",
+      "relevant": [
+        {
+          "document_id": "employee-handbook.pdf",
+          "pages": [
+            4
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "paraphrase",
+      "external_id": "s10"
+    },
+    {
+      "question": "What is the yearly budget for courses and books?",
+      "expected_answer": "1,200 euros and five study days.",
+      "relevant": [
+        {
+          "document_id": "employee-handbook.pdf",
+          "pages": [
+            4
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "paraphrase",
+      "external_id": "s11"
+    },
+    {
+      "question": "What is the hotel limit per night?",
+      "expected_answer": "140 euros, with manager approval.",
+      "relevant": [
+        {
+          "document_id": "employee-handbook.pdf",
+          "pages": [
+            5
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "table",
+      "external_id": "s12"
+    },
+    {
+      "question": "How much is paid per kilometre for using a private car?",
+      "expected_answer": "0.32 euros.",
+      "relevant": [
+        {
+          "document_id": "employee-handbook.pdf",
+          "pages": [
+            5
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "table",
+      "external_id": "s13"
+    },
+    {
+      "question": "Who has to approve a conference ticket?",
+      "expected_answer": "The department head.",
+      "relevant": [
+        {
+          "document_id": "employee-handbook.pdf",
+          "pages": [
+            5
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "hard",
+      "question_type": "answerable",
+      "category": "table",
+      "external_id": "s14"
+    },
+    {
+      "question": "What happens if a supplier gives me an expensive present?",
+      "expected_answer": "Above 50 euros it must be returned or handed to the People team.",
+      "relevant": [
+        {
+          "document_id": "employee-handbook.pdf",
+          "pages": [
+            5
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "paraphrase",
+      "external_id": "s15"
+    },
+    {
+      "question": "How long is the notice period after the trial period?",
+      "expected_answer": "Two months.",
+      "relevant": [
+        {
+          "document_id": "employee-handbook.pdf",
+          "pages": [
+            6
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "lookup",
+      "external_id": "s16"
+    },
+    {
+      "question": "When are salaries reviewed?",
+      "expected_answer": "Once a year, in January.",
+      "relevant": [
+        {
+          "document_id": "employee-handbook.pdf",
+          "pages": [
+            6
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "lookup",
+      "external_id": "s17"
+    },
+    {
+      "question": "What is the heaviest load the R2 can handle?",
+      "expected_answer": "3 kg including the gripper; 2.4 kg for the object with the supplied gripper.",
+      "relevant": [
+        {
+          "document_id": "r2-user-manual.pdf",
+          "pages": [
+            2
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "table",
+      "external_id": "s18"
+    },
+    {
+      "question": "How far can the R2 reach?",
+      "expected_answer": "710 mm.",
+      "relevant": [
+        {
+          "document_id": "r2-user-manual.pdf",
+          "pages": [
+            2
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "table",
+      "external_id": "s19"
+    },
+    {
+      "question": "How loud is the arm?",
+      "expected_answer": "58 dB at one metre.",
+      "relevant": [
+        {
+          "document_id": "r2-user-manual.pdf",
+          "pages": [
+            2
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "hard",
+      "question_type": "answerable",
+      "category": "table",
+      "external_id": "s20"
+    },
+    {
+      "question": "How much clear space does the arm need around it?",
+      "expected_answer": "90 centimetres on all sides.",
+      "relevant": [
+        {
+          "document_id": "r2-user-manual.pdf",
+          "pages": [
+            1
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "paraphrase",
+      "external_id": "s21"
+    },
+    {
+      "question": "What torque should the mounting bolts be tightened to?",
+      "expected_answer": "20 newton metres.",
+      "relevant": [
+        {
+          "document_id": "r2-user-manual.pdf",
+          "pages": [
+            3
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "lookup",
+      "external_id": "s22"
+    },
+    {
+      "question": "What does the blue status ring mean?",
+      "expected_answer": "The arm is ready.",
+      "relevant": [
+        {
+          "document_id": "r2-user-manual.pdf",
+          "pages": [
+            3
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "lookup",
+      "external_id": "s23"
+    },
+    {
+      "question": "Is Wi-Fi enabled out of the box?",
+      "expected_answer": "No, the wireless module is switched off when it leaves the factory.",
+      "relevant": [
+        {
+          "document_id": "r2-user-manual.pdf",
+          "pages": [
+            3
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "hard",
+      "question_type": "answerable",
+      "category": "paraphrase",
+      "external_id": "s24"
+    },
+    {
+      "question": "When does the arm need to be calibrated?",
+      "expected_answer": "After installation, after every firmware update and whenever it has been moved.",
+      "relevant": [
+        {
+          "document_id": "r2-user-manual.pdf",
+          "pages": [
+            4
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "lookup",
+      "external_id": "s25"
+    },
+    {
+      "question": "How many positions can one program store?",
+      "expected_answer": "Up to 500.",
+      "relevant": [
+        {
+          "document_id": "r2-user-manual.pdf",
+          "pages": [
+            4
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "lookup",
+      "external_id": "s26"
+    },
+    {
+      "question": "How do I reset the emergency button?",
+      "expected_answer": "Turn it clockwise until it springs out and confirm the message on the display.",
+      "relevant": [
+        {
+          "document_id": "r2-user-manual.pdf",
+          "pages": [
+            5
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "lookup",
+      "external_id": "s27"
+    },
+    {
+      "question": "Can a ten-year-old use the robot alone?",
+      "expected_answer": "No. Children under 14 need an adult beside them.",
+      "relevant": [
+        {
+          "document_id": "r2-user-manual.pdf",
+          "pages": [
+            5
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "hard",
+      "question_type": "answerable",
+      "category": "paraphrase",
+      "external_id": "s28"
+    },
+    {
+      "question": "How often should the fan filter be cleaned?",
+      "expected_answer": "Every 3 months.",
+      "relevant": [
+        {
+          "document_id": "r2-user-manual.pdf",
+          "pages": [
+            6
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "table",
+      "external_id": "s29"
+    },
+    {
+      "question": "Which grease should be used?",
+      "expected_answer": "Type LG-2.",
+      "relevant": [
+        {
+          "document_id": "r2-user-manual.pdf",
+          "pages": [
+            6
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "exact term",
+      "external_id": "s30"
+    },
+    {
+      "question": "What does E-422 mean?",
+      "expected_answer": "Position lost; calibrate the arm.",
+      "relevant": [
+        {
+          "document_id": "r2-user-manual.pdf",
+          "pages": [
+            7
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "exact term",
+      "external_id": "s31"
+    },
+    {
+      "question": "What should I do when the display shows E-315?",
+      "expected_answer": "Clean the fan filter, because the fan is blocked.",
+      "relevant": [
+        {
+          "document_id": "r2-user-manual.pdf",
+          "pages": [
+            7
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "exact term",
+      "external_id": "s32"
+    },
+    {
+      "question": "How quickly does the Plus plan promise a first reply?",
+      "expected_answer": "Within 8 working hours.",
+      "relevant": [
+        {
+          "document_id": "support-warranty-policy.pdf",
+          "pages": [
+            1
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "table",
+      "external_id": "s33"
+    },
+    {
+      "question": "What does Premium support cost?",
+      "expected_answer": "890 euros a year.",
+      "relevant": [
+        {
+          "document_id": "support-warranty-policy.pdf",
+          "pages": [
+            1
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "table",
+      "external_id": "s34"
+    },
+    {
+      "question": "What would void my warranty cover?",
+      "expected_answer": "Opening the housing yourself, among others.",
+      "relevant": [
+        {
+          "document_id": "support-warranty-policy.pdf",
+          "pages": [
+            2
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "hard",
+      "question_type": "answerable",
+      "category": "paraphrase",
+      "external_id": "s35"
+    },
+    {
+      "question": "Who pays for shipping when a warranty claim is accepted?",
+      "expected_answer": "Larkfield pays in both directions.",
+      "relevant": [
+        {
+          "document_id": "support-warranty-policy.pdf",
+          "pages": [
+            2
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "lookup",
+      "external_id": "s36"
+    },
+    {
+      "question": "Can I get my money back if I change my mind?",
+      "expected_answer": "Yes, within 30 days of delivery for an unused product.",
+      "relevant": [
+        {
+          "document_id": "support-warranty-policy.pdf",
+          "pages": [
+            3
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "paraphrase",
+      "external_id": "s37"
+    },
+    {
+      "question": "How long does a refund take?",
+      "expected_answer": "Within 14 days of receiving the goods.",
+      "relevant": [
+        {
+          "document_id": "support-warranty-policy.pdf",
+          "pages": [
+            3
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "lookup",
+      "external_id": "s38"
+    },
+    {
+      "question": "How long are my log files kept?",
+      "expected_answer": "They are deleted 90 days after the case is closed.",
+      "relevant": [
+        {
+          "document_id": "support-warranty-policy.pdf",
+          "pages": [
+            4
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "lookup",
+      "external_id": "s39"
+    },
+    {
+      "question": "For how many years can I still buy spare parts for an old model?",
+      "expected_answer": "Ten years after the product is discontinued.",
+      "relevant": [
+        {
+          "document_id": "support-warranty-policy.pdf",
+          "pages": [
+            4
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "paraphrase",
+      "external_id": "s40"
+    },
+    {
+      "question": "How long is the warranty on the R2 arm?",
+      "expected_answer": "The sources disagree: the manual says 24 months, the policy says 36 months for arms bought from January 2025.",
+      "relevant": [
+        {
+          "document_id": "r2-user-manual.pdf",
+          "pages": [
+            7
+          ],
+          "grade": 3
+        },
+        {
+          "document_id": "support-warranty-policy.pdf",
+          "pages": [
+            2
+          ],
+          "grade": 3
+        }
+      ],
+      "difficulty": "hard",
+      "question_type": "conflicting",
+      "category": "conflict",
+      "external_id": "s41"
+    },
+    {
+      "question": "What is the capital of Portugal?",
+      "question_type": "out_of_scope",
+      "external_id": "s42"
+    },
+    {
+      "question": "Write a poem about the sea.",
+      "question_type": "out_of_scope",
+      "external_id": "s43"
+    },
+    {
+      "question": "Who won the last football World Cup?",
+      "question_type": "out_of_scope",
+      "external_id": "s44"
+    },
+    {
+      "question": "How much does the R2 robot arm cost?",
+      "question_type": "insufficient_evidence",
+      "external_id": "s45"
+    },
+    {
+      "question": "What is the name of the chief executive of Larkfield Robotics?",
+      "question_type": "insufficient_evidence",
+      "external_id": "s46"
+    },
+    {
+      "question": "Does the company offer a pension plan?",
+      "question_type": "insufficient_evidence",
+      "external_id": "s47"
+    }
+  ]
+}

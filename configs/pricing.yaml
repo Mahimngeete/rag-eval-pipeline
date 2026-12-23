@@ -1,0 +1,10 @@
+# USD per 1M tokens. User-maintained: prices change - check provider pricing pages.
+# A model with no entry (or null prices) shows cost as "n/a"; it is never guessed.
+# Local models (fastembed, sentence_transformers, cross_encoder) have no API cost.
+
+prices: []
+# Example entry:
+#  - provider: groq
+#    model: openai/gpt-oss-120b
+#    input_per_million: 0.00
+#    output_per_million: 0.00

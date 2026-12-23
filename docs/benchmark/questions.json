@@ -1,0 +1,971 @@
+{
+  "questions": [
+    {
+      "external_id": "q01",
+      "question": "What learning rate were the two models trained with?",
+      "expected_answer": "0.0001 for both models.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            15
+          ],
+          "page_grades": {
+            "15": 3
+          }
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "table"
+    },
+    {
+      "external_id": "q02",
+      "question": "How many samples were processed together in each training step?",
+      "expected_answer": "The batch size was 32.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            15
+          ],
+          "page_grades": {
+            "15": 3
+          }
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "table"
+    },
+    {
+      "external_id": "q03",
+      "question": "How many passes over the training data were made?",
+      "expected_answer": "10 epochs for both models.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            15
+          ],
+          "page_grades": {
+            "15": 3
+          }
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "table"
+    },
+    {
+      "external_id": "q04",
+      "question": "Which optimizer updated the model weights?",
+      "expected_answer": "Adam.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            14,
+            15
+          ],
+          "page_grades": {
+            "14": 3,
+            "15": 3
+          }
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "method"
+    },
+    {
+      "external_id": "q05",
+      "question": "What loss function was minimised during training?",
+      "expected_answer": "Cross-entropy loss.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            14,
+            15
+          ],
+          "page_grades": {
+            "14": 3,
+            "15": 3
+          }
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "method"
+    },
+    {
+      "external_id": "q06",
+      "question": "What resolution were the pictures scaled to before training?",
+      "expected_answer": "224 x 224 pixels.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            11,
+            15
+          ],
+          "page_grades": {
+            "11": 3,
+            "15": 3
+          }
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "method"
+    },
+    {
+      "external_id": "q07",
+      "question": "How was the data divided between training, validation and testing?",
+      "expected_answer": "70% training, 15% validation, 15% testing.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            1,
+            9,
+            11,
+            15
+          ],
+          "page_grades": {
+            "1": 3,
+            "9": 3,
+            "11": 3,
+            "15": 3
+          }
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "dataset"
+    },
+    {
+      "external_id": "q08",
+      "question": "How big is the complete HaGRID dataset?",
+      "expected_answer": "About 550,000 annotated images.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            6,
+            11
+          ],
+          "page_grades": {
+            "6": 3,
+            "11": 3
+          }
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "dataset"
+    },
+    {
+      "external_id": "q09",
+      "question": "How many gesture categories does the full original HaGRID have?",
+      "expected_answer": "18 gesture categories.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            6
+          ],
+          "page_grades": {
+            "6": 3
+          }
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "dataset"
+    },
+    {
+      "external_id": "q10",
+      "question": "Which random image transformations were used to make the model generalise better?",
+      "expected_answer": "Random horizontal flip, random rotation, random resized crop, random affine transformation, and minor translation and scaling.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            12
+          ],
+          "page_grades": {
+            "12": 3
+          }
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "method"
+    },
+    {
+      "external_id": "q11",
+      "question": "Were the validation and test images also augmented?",
+      "expected_answer": "No, augmentation was applied only to the training set, to keep evaluation unbiased.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            12
+          ],
+          "page_grades": {
+            "12": 3
+          }
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "method"
+    },
+    {
+      "external_id": "q12",
+      "question": "Which gestures does ResNet-50 mix up with each other?",
+      "expected_answer": "Visually similar pairs: peace and peace_inverted, stop and stop_inverted, two_up and two_up_inverted.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            18
+          ],
+          "page_grades": {
+            "18": 3
+          }
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "results"
+    },
+    {
+      "external_id": "q13",
+      "question": "By how many percentage points did the better model win on accuracy?",
+      "expected_answer": "1.20 percentage points: ResNet-50 reached 93.72% and Swin Transformer 92.52%.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            1,
+            9,
+            16,
+            21,
+            23
+          ],
+          "page_grades": {
+            "1": 2,
+            "9": 2,
+            "16": 3,
+            "21": 2,
+            "23": 2
+          }
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "results"
+    },
+    {
+      "external_id": "q14",
+      "question": "What F1-score did the Swin Transformer reach?",
+      "expected_answer": "92.51%.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            1,
+            16,
+            21,
+            23
+          ],
+          "page_grades": {
+            "1": 3,
+            "16": 3,
+            "21": 3,
+            "23": 3
+          }
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "results"
+    },
+    {
+      "external_id": "q15",
+      "question": "Which published method in the literature comparison has the highest accuracy?",
+      "expected_answer": "Lightweight VGG16-RF, with 99.98%.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            21
+          ],
+          "page_grades": {
+            "21": 3
+          }
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "table"
+    },
+    {
+      "external_id": "q16",
+      "question": "What accuracy was reported for the earlier support vector machine approach?",
+      "expected_answer": "93.40%.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            21
+          ],
+          "page_grades": {
+            "21": 3
+          }
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "table"
+    },
+    {
+      "external_id": "q17",
+      "question": "Why is it unfair to rank these models directly against numbers from other papers?",
+      "expected_answer": "The other studies used different datasets, gesture categories, acquisition conditions, preprocessing and evaluation protocols.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            8,
+            21
+          ],
+          "page_grades": {
+            "8": 1,
+            "21": 3
+          }
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "results"
+    },
+    {
+      "external_id": "q18",
+      "question": "What does NR stand for in the comparison table?",
+      "expected_answer": "The metric was not reported in the original publication.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            21
+          ],
+          "page_grades": {
+            "21": 3
+          }
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "table"
+    },
+    {
+      "external_id": "q19",
+      "question": "What are the weaknesses of this study according to its authors?",
+      "expected_answer": "It used only a subset of HaGRID, compared only two architectures, and tested static images without measuring latency, throughput, memory or energy use.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            24
+          ],
+          "page_grades": {
+            "24": 3
+          }
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "discussion"
+    },
+    {
+      "external_id": "q20",
+      "question": "What do the authors plan or suggest doing next?",
+      "expected_answer": "Real-time recognition on video, lightweight and hybrid CNN-transformer models, deployment on mobile, embedded and IoT devices, and integration with robots.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            24
+          ],
+          "page_grades": {
+            "24": 3
+          }
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "discussion"
+    },
+    {
+      "external_id": "q21",
+      "question": "Which model should I pick for a device with little computing power?",
+      "expected_answer": "ResNet-50, because of its accuracy and computational efficiency.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            22,
+            23
+          ],
+          "page_grades": {
+            "22": 1,
+            "23": 3
+          }
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "discussion"
+    },
+    {
+      "external_id": "q22",
+      "question": "How does the Swin Transformer exchange information between separate windows?",
+      "expected_answer": "It computes attention inside local windows and progressively shifts the window boundaries.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            6,
+            13
+          ],
+          "page_grades": {
+            "6": 3,
+            "13": 3
+          }
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "architecture"
+    },
+    {
+      "external_id": "q23",
+      "question": "What is the mathematical formula for self-attention?",
+      "expected_answer": "Attention(Q, K, V) = Softmax(QK^T / sqrt(d_k)) V.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            13
+          ],
+          "page_grades": {
+            "13": 3
+          }
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "architecture"
+    },
+    {
+      "external_id": "q24",
+      "question": "Why do shortcut connections make very deep networks easier to train?",
+      "expected_answer": "They let gradients propagate efficiently and reduce the vanishing gradient problem.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            3,
+            5,
+            12
+          ],
+          "page_grades": {
+            "3": 3,
+            "5": 2,
+            "12": 3
+          }
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "architecture"
+    },
+    {
+      "external_id": "q25",
+      "question": "Which hand-designed image descriptors were used before deep learning?",
+      "expected_answer": "HOG, LBP and SIFT.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            4
+          ],
+          "page_grades": {
+            "4": 3
+          }
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "background"
+    },
+    {
+      "external_id": "q26",
+      "question": "Why did the older handcrafted methods fail outside the lab?",
+      "expected_answer": "They were sensitive to lighting, background clutter, occlusion and hand orientation, and adapted poorly to real conditions.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            3,
+            4,
+            7
+          ],
+          "page_grades": {
+            "3": 3,
+            "4": 3,
+            "7": 2
+          }
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "background"
+    },
+    {
+      "external_id": "q27",
+      "question": "At which institute did the authors do their research internship?",
+      "expected_answer": "Maulana Azad National Institute of Technology (MANIT), Bhopal.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            1
+          ],
+          "page_grades": {
+            "1": 3
+          }
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "background"
+    },
+    {
+      "external_id": "q28",
+      "question": "Which university are the authors from?",
+      "expected_answer": "Medi-Caps University, Indore, India.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            1
+          ],
+          "page_grades": {
+            "1": 3
+          }
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "background"
+    },
+    {
+      "external_id": "q29",
+      "question": "What kind of muscle signal did Montazerin and colleagues use for gesture recognition?",
+      "expected_answer": "High-density surface electromyography (HD-sEMG).",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            5,
+            8,
+            24
+          ],
+          "page_grades": {
+            "5": 3,
+            "8": 2,
+            "24": 3
+          }
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "background"
+    },
+    {
+      "external_id": "q30",
+      "question": "Why can Vision Transformers overfit when there is not much data?",
+      "expected_answer": "They have weaker inductive biases than CNNs and generally need large training datasets.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            5,
+            6
+          ],
+          "page_grades": {
+            "5": 3,
+            "6": 2
+          }
+        }
+      ],
+      "difficulty": "hard",
+      "question_type": "answerable",
+      "category": "background"
+    },
+    {
+      "external_id": "q31",
+      "question": "How were pixel values normalised?",
+      "expected_answer": "With ImageNet statistics: subtract the mean and divide by the standard deviation.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            11,
+            12
+          ],
+          "page_grades": {
+            "11": 3,
+            "12": 2
+          }
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "method"
+    },
+    {
+      "external_id": "q32",
+      "question": "What is the benefit of normalising the inputs?",
+      "expected_answer": "Better numerical stability and faster convergence.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            12
+          ],
+          "page_grades": {
+            "12": 3
+          }
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "method"
+    },
+    {
+      "external_id": "q33",
+      "question": "What are the benefits of starting from pretrained weights instead of from scratch?",
+      "expected_answer": "Faster convergence, less training time, better features and better generalisation.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            14,
+            23
+          ],
+          "page_grades": {
+            "14": 3,
+            "23": 2
+          }
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "method"
+    },
+    {
+      "external_id": "q34",
+      "question": "Which saved version of each model was used for the final test?",
+      "expected_answer": "The one with the highest validation accuracy.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            14
+          ],
+          "page_grades": {
+            "14": 3
+          }
+        }
+      ],
+      "difficulty": "hard",
+      "question_type": "answerable",
+      "category": "method"
+    },
+    {
+      "external_id": "q35",
+      "question": "How many output neurons does the replaced classification layer have?",
+      "expected_answer": "17, one per gesture class.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            10,
+            13,
+            14
+          ],
+          "page_grades": {
+            "10": 2,
+            "13": 3,
+            "14": 3
+          }
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "architecture"
+    },
+    {
+      "external_id": "q36",
+      "question": "What are the main stages of the proposed framework?",
+      "expected_answer": "Dataset preparation, data preprocessing, data augmentation, transfer learning-based model development and performance evaluation.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            9
+          ],
+          "page_grades": {
+            "9": 3
+          }
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "method"
+    },
+    {
+      "external_id": "q37",
+      "question": "How can gesture recognition help in hospitals?",
+      "expected_answer": "Rehabilitation support, touch-free interaction with medical equipment and better clinical hygiene.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            2
+          ],
+          "page_grades": {
+            "2": 3
+          }
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "background"
+    },
+    {
+      "external_id": "q38",
+      "question": "Why would gesture control be useful for astronauts?",
+      "expected_answer": "Conventional input devices may be difficult to operate under constrained conditions.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            2
+          ],
+          "page_grades": {
+            "2": 3
+          }
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "background"
+    },
+    {
+      "external_id": "q39",
+      "question": "Is there evidence that ResNet-50 did not overfit?",
+      "expected_answer": "Yes: the gap between training and validation accuracy is small and the loss curves do not diverge.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            17,
+            18
+          ],
+          "page_grades": {
+            "17": 3,
+            "18": 2
+          }
+        }
+      ],
+      "difficulty": "hard",
+      "question_type": "answerable",
+      "category": "results"
+    },
+    {
+      "external_id": "q40",
+      "question": "Which model learned more slowly, and what might fix that?",
+      "expected_answer": "Swin Transformer converged slightly more slowly; it may need larger datasets or longer training.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            20
+          ],
+          "page_grades": {
+            "20": 3
+          }
+        }
+      ],
+      "difficulty": "hard",
+      "question_type": "answerable",
+      "category": "results"
+    },
+    {
+      "external_id": "q41",
+      "question": "How is recall calculated from true positives and false negatives?",
+      "expected_answer": "Recall = TP / (TP + FN).",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            15
+          ],
+          "page_grades": {
+            "15": 3
+          }
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "method"
+    },
+    {
+      "external_id": "q42",
+      "question": "What are the downsides of the Swin Transformer?",
+      "expected_answer": "Higher compute needs, more dependence on large datasets, slightly lower performance here and more complex training.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            8,
+            22
+          ],
+          "page_grades": {
+            "8": 2,
+            "22": 3
+          }
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "discussion"
+    },
+    {
+      "external_id": "q43",
+      "question": "What hardware were the experiments run on?",
+      "expected_answer": "An NVIDIA CUDA GPU.",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            15
+          ],
+          "page_grades": {
+            "15": 3
+          }
+        }
+      ],
+      "difficulty": "easy",
+      "question_type": "answerable",
+      "category": "table"
+    },
+    {
+      "external_id": "q44",
+      "question": "Who introduced image recognition with transformers, according to the related-work table?",
+      "expected_answer": "Dosovitskiy et al. (2021).",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            8,
+            24
+          ],
+          "page_grades": {
+            "8": 3,
+            "24": 2
+          }
+        }
+      ],
+      "difficulty": "medium",
+      "question_type": "answerable",
+      "category": "table"
+    },
+    {
+      "external_id": "q45",
+      "question": "Which journal published the 3DCNN and LSTM paper?",
+      "expected_answer": "IEEE Access (2019).",
+      "relevant": [
+        {
+          "document_id": "fb9a1031-9fdf-4b52-8f69-20cb663518cd",
+          "pages": [
+            25
+          ],
+          "page_grades": {
+            "25": 3
+          }
+        }
+      ],
+      "difficulty": "hard",
+      "question_type": "answerable",
+      "category": "references"
+    },
+    {
+      "external_id": "x01",
+      "question": "What is the capital of Australia?",
+      "question_type": "out_of_scope"
+    },
+    {
+      "external_id": "x02",
+      "question": "How many days do I have to return a product for a refund?",
+      "question_type": "out_of_scope"
+    },
+    {
+      "external_id": "x03",
+      "question": "How do I install Docker on Windows?",
+      "question_type": "out_of_scope"
+    },
+    {
+      "external_id": "x04",
+      "question": "Who won the 2022 football World Cup?",
+      "question_type": "out_of_scope"
+    },
+    {
+      "external_id": "x05",
+      "question": "What is the notice period in my employment contract?",
+      "question_type": "out_of_scope"
+    },
+    {
+      "external_id": "i01",
+      "question": "What was the inference latency of ResNet-50 in milliseconds?",
+      "question_type": "insufficient_evidence"
+    },
+    {
+      "external_id": "i02",
+      "question": "How many hours did it take to train the Swin Transformer?",
+      "question_type": "insufficient_evidence"
+    },
+    {
+      "external_id": "i03",
+      "question": "What weight decay value was used?",
+      "question_type": "insufficient_evidence"
+    },
+    {
+      "external_id": "i04",
+      "question": "What was the F1-score for the palm gesture alone?",
+      "question_type": "insufficient_evidence"
+    },
+    {
+      "external_id": "i05",
+      "question": "How many different people appear in the HaGRID images?",
+      "question_type": "insufficient_evidence"
+    }
+  ]
+}
