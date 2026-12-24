@@ -1,6 +1,6 @@
 """Provider-independent LLM generation interface.
 
-Concrete providers (Groq, Gemini) arrive in Phase 4. Model names always come from
+The Groq and Gemini implementations are in ``providers.py``. Model names always come from
 configuration, never from code.
 """
 

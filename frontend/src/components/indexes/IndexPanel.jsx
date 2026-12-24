@@ -1,21 +1,22 @@
 import { useState } from "react";
-import StrategyConfig, { toApiParams } from "../chunks/StrategyConfig";
+import StrategyConfig from "../chunks/StrategyConfig";
+import { toApiParams } from "../chunks/strategyMeta";
 import { Button, Field, Select } from "../ui/controls";
 import { Badge, EmptyState, ErrorState, Spinner } from "../ui/primitives";
 import { useStrategies } from "../../hooks/useChunks";
 import {
   INDEX_ACTIVE,
-  splitModelKey,
   useAvailableEmbeddingOptions,
   useDocumentIndexes,
   useIndexDocument,
   useIndexes,
 } from "../../hooks/useIndexes";
 import { formatDate, formatNumber } from "../../lib/format";
+import { splitRef } from "../../lib/modelRef";
 
-const STATUS_TONE ={ indexed: "ok", failed: "error", queued: "accent", indexing: "accent" };
+const STATUS_TONE = { indexed: "ok", failed: "error", queued: "accent", indexing: "accent" };
 
-export function IndexStatusBadge({ status }) {
+function IndexStatusBadge({ status }) {
   return <Badge tone={STATUS_TONE[status] ?? "neutral"}>{status}</Badge>;
 }
 
@@ -103,7 +104,7 @@ export default function IndexPanel({ docId }) {
   const submit = () =>
     mutation.mutate({
       chunking: { strategy, params: formFor(strategy) ? toApiParams(formFor(strategy)) : null },
-      embedding: splitModelKey(modelKey),
+      embedding: splitRef(modelKey),
       distance_metric: distance,
       force,
     });

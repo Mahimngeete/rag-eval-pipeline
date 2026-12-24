@@ -3,9 +3,11 @@ import { Button, Field, NumberInput, SegmentedControl, Select, TextInput } from 
 import { ErrorState } from "../ui/primitives";
 import { useCreateExperiment, useCreateRetrievalMatrix, useEvaluationOptions } from "../../hooks/useEvaluation";
 import { useIndexes } from "../../hooks/useIndexes";
-import { splitRef, useRagOptions } from "../../hooks/useRag";
+import { useRagOptions } from "../../hooks/useRag";
 import { buildBody, parseKs } from "../../lib/experimentForm";
+import { indexLabel } from "../../lib/format";
 import { ANSWER_METRICS } from "../../lib/metrics";
+import { splitRef } from "../../lib/modelRef";
 
 /** Every catalog model is listed; unavailable ones say why (a run would fail with 503). */
 function modelOptions(statuses = []) {
@@ -15,12 +17,6 @@ function modelOptions(statuses = []) {
       label: `${m.label ?? m.model}${p.available ? "" : " — unavailable"}`,
     })),
   );
-}
-
-function indexLabel(i) {
-  const p = i.chunking_params ?? {};
-  const size = p.chunk_size ? ` ${p.chunk_size}/${p.chunk_overlap ?? 0}` : "";
-  return `${i.chunking_strategy}${size} · ${i.embedding_model.split("/").pop()} · ${i.documents_indexed} doc(s)`;
 }
 
 export default function ExperimentForm({ datasets, initialDataset, onCreated }) {

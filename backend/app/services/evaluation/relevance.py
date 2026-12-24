@@ -25,7 +25,6 @@ from dataclasses import dataclass, field
 from typing import Any
 
 DEFAULT_GRADE = 1
-MAX_GRADE = 3
 
 
 @dataclass(frozen=True)

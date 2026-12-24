@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { segmentPage } from "./SourcePreview";
+import { segmentPage } from "./segmentPage";
 import { buildBins, histogram } from "./strategyMeta";
 
 // Joined text: page 1 = [0, 10), separator at 10, page 2 = [11, 21)

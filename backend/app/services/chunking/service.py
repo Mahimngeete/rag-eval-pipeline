@@ -1,8 +1,8 @@
 """Chunking orchestration: resolve config -> build source text -> split -> stats.
 
-``preview`` computes chunks without persisting (Chunk Explorer experimentation).
-``chunk_and_store`` persists them under a content-addressed chunking config,
-reusing existing chunks when the same config was already applied.
+``run_chunking`` computes chunks without persisting them (Chunk Explorer previews).
+``store_chunks`` persists them under a content-addressed chunking config, which
+indexing reuses when the same config was already applied to the document.
 """
 
 from __future__ import annotations

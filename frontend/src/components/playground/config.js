@@ -1,4 +1,4 @@
-import { splitRef } from "../../hooks/useRag";
+import { splitRef } from "../../lib/modelRef";
 
 /** Playground form state, initialised from the server's defaults (configs/presets.yaml). */
 export function initialConfig(options, { llmOptions, rerankerOptions }) {

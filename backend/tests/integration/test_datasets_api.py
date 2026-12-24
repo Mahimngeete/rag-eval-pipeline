@@ -4,9 +4,12 @@ duplicates, missing ground truth and versioning."""
 from __future__ import annotations
 
 import json
+from datetime import datetime, timedelta
 
 import pytest
 
+from app.db.session import get_sessionmaker
+from app.services.evaluation.datasets import compute_hash, questions_of
 from tests.fixtures.builders import make_pdf
 
 PAGES = ["Refund policy. Refunds take 5 days.", "Shipping takes 3 days.", "Warranty: one year."]
@@ -238,3 +241,31 @@ def test_missing_dataset_and_delete(client, ds):
     assert client.get("/api/datasets/nope").status_code == 404
     assert client.delete(f"/api/datasets/{ds['id']}").status_code == 204
     assert client.get("/api/datasets").json() == []
+
+
+def test_content_hash_is_the_same_after_a_reload(client, ds, doc):
+    """Regression: page_grades keys were hashed as ints when saved and as strings when read."""
+    pages = [f"Page {i} text." for i in range(1, 13)]
+    long_doc = client.post(
+        "/api/documents/upload",
+        files=[("files", ("long.pdf", make_pdf(pages), "application/pdf"))],
+    ).json()["results"][0]["document"]
+    ref = {"document_id": long_doc["id"], "pages": [3, 10], "page_grades": {"3": 1, "10": 2}}
+    add(client, ds["id"], question="Which pages?", relevant=[ref])
+    stored = client.get(f"/api/datasets/{ds['id']}").json()["content_hash"]
+    with get_sessionmaker()() as s:
+        assert compute_hash(questions_of(s, ds["id"])) == stored
+
+
+def test_name_cannot_be_set_to_null(client, ds):
+    """Regression: an explicit null reached the NOT NULL column and returned a 500."""
+    assert client.patch(f"/api/datasets/{ds['id']}", json={"name": None}).status_code == 422
+    r = client.patch(f"/api/datasets/{ds['id']}", json={"description": None})
+    assert r.status_code == 200 and r.json()["name"] == "Policy QA"
+
+
+def test_timestamps_carry_a_timezone_when_read_back(client, ds):
+    """Regression: SQLite values had no offset, so browsers showed UTC as local time."""
+    created = datetime.fromisoformat(client.get("/api/datasets").json()[0]["created_at"])
+    assert created.utcoffset() == timedelta(0)
+    assert created == datetime.fromisoformat(ds["created_at"])

@@ -10,10 +10,10 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String, Text
+from sqlalchemy import JSON, Boolean, Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.db.base import Base, new_id, utcnow
+from app.db.base import Base, UTCDateTime, new_id, utcnow
 
 
 class Dataset(Base):
@@ -26,10 +26,8 @@ class Dataset(Base):
     # Bumped on every change to the questions; content_hash identifies the exact question set.
     version: Mapped[int] = mapped_column(Integer, default=1, server_default="1")
     content_hash: Mapped[str | None] = mapped_column(String(32), nullable=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
-    updated_at: Mapped[datetime | None] = mapped_column(
-        DateTime(timezone=True), nullable=True, onupdate=utcnow
-    )
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+    updated_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True, onupdate=utcnow)
 
 
 class DatasetQuestion(Base):
@@ -57,7 +55,7 @@ class DatasetQuestion(Base):
     category: Mapped[str | None] = mapped_column(String(64), nullable=True)
     answerable: Mapped[bool] = mapped_column(Boolean, default=True)  # derived from question_type
     position: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
 
 
 class Experiment(Base):
@@ -81,7 +79,7 @@ class Experiment(Base):
     index_id: Mapped[str | None] = mapped_column(ForeignKey("vector_indexes.id"), nullable=True)
     prompt_version: Mapped[str | None] = mapped_column(String(32), nullable=True)
     status: Mapped[str] = mapped_column(String(16), default="created", index=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
 
 
 class EvaluationRun(Base):
@@ -99,9 +97,9 @@ class EvaluationRun(Base):
     aggregate_metrics: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
     environment: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)  # lib versions etc.
     error: Mapped[str | None] = mapped_column(Text, nullable=True)
-    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
-    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    started_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
+    finished_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
 
 
 class EvaluationResult(Base):
@@ -134,4 +132,4 @@ class EvaluationResult(Base):
     est_cost_usd: Mapped[float | None] = mapped_column(Float, nullable=True)
     execution_status: Mapped[str] = mapped_column(String(16), default="pending")
     error: Mapped[str | None] = mapped_column(Text, nullable=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)

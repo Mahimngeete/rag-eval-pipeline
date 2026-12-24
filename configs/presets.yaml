@@ -15,7 +15,7 @@ chunking:
     breakpoint_threshold_amount: 90
     min_chunk_chars: 200
 
-# Defaults only - not a claim that hybrid / reranking is better. Compared in Phase 5.
+# Defaults only - not a claim that hybrid / reranking is better; compare them with an experiment.
 retrieval:
   method: hybrid           # dense | bm25 | hybrid
   top_k: 5                 # final number of chunks given to the LLM

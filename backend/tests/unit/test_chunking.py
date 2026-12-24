@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import time
+
 import pytest
 
 from app.services.chunking.params import FixedParams, SemanticParams, resolve_params
@@ -245,3 +247,12 @@ def test_semantic_rejects_provider_returning_wrong_count():
     src = build_source_text([(1, "One. Two. Three.")])
     with pytest.raises(RuntimeError):
         split_semantic(src, _semantic_params(), Broken([[1, 0]] * 3))
+
+
+def test_sentence_split_time_grows_linearly():
+    """Regression: every sentence end re-scanned all text before it (45 s for 4000 sentences)."""
+    text = "The quick brown fox jumps over the lazy dog near the river bank today. " * 4000
+    t0 = time.perf_counter()
+    spans = split_sentences(text)
+    assert len(spans) == 4000
+    assert time.perf_counter() - t0 < 5

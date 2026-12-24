@@ -1,5 +1,5 @@
 /** Pure helpers for the experiment form: k-value parsing and the API request body. */
-import { splitRef } from "../hooks/useRag";
+import { splitRef } from "./modelRef";
 
 export function parseKs(text) {
   const ks = text.split(/[,\s]+/).filter(Boolean).map(Number);

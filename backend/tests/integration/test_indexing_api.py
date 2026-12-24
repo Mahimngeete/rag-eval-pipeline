@@ -8,7 +8,13 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.core.config import Settings
+from app.core.errors import ConflictError
+from app.db.migrate import upgrade_to_head
+from app.db.models import Document, DocumentStatus, IndexStatus
+from app.db.session import get_sessionmaker, init_engine
 from app.services.embeddings.base import EmbeddingProvider, EmbeddingSpec
+from app.services.indexing.service import IndexPlan, request_indexing
+from app.services.vectorstore.chroma import VectorStore
 from tests.fakes.providers import HashingEmbeddingProvider
 from tests.fixtures.builders import make_pdf
 
@@ -319,3 +325,30 @@ def test_documents_report_searchable_status_and_failed_indexes_are_not_usable(en
     assert broken["vectors_in_store"] == 0
     detail = client.get(f"/api/indexes/{good['index_id']}").json()
     assert [(d["document_id"], d["status"]) for d in detail["documents"]] == [(a["id"], "indexed")]
+
+
+def test_concurrent_identical_request_is_a_conflict_not_a_crash(settings, monkeypatch):
+    """Two identical requests can both see "no entry"; the unique constraint decides."""
+    settings.ensure_dirs()
+    upgrade_to_head(settings.resolved_database_url)
+    init_engine(settings.resolved_database_url)
+    with get_sessionmaker()() as s:
+        doc = Document(
+            filename="a.txt",
+            original_filename="a.txt",
+            file_type="txt",
+            sha256="0" * 64,
+            storage_path="a.txt",
+            size_bytes=1,
+            status=DocumentStatus.PROCESSED,
+        )
+        s.add(doc)
+        s.commit()
+        plan = IndexPlan("fixed", {}, "cc", EmbeddingSpec("fake", "m", 4), "ec", "cosine", "idx")
+        store = VectorStore(str(settings.chroma_dir))
+        first = request_indexing(s, store, doc, plan, force=False)
+        assert first.entry.status == IndexStatus.QUEUED
+        with monkeypatch.context() as m:
+            m.setattr(s, "scalar", lambda *_a, **_k: None)  # the other request's view
+            with pytest.raises(ConflictError):
+                request_indexing(s, store, doc, plan, force=False)

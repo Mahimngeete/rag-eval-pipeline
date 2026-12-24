@@ -61,7 +61,6 @@ export const api = {
   settings: () => get("/settings"),
   updateSettings: (section, values) => http.put(`/settings/${section}`, { values }).then((r) => r.data),
   resetSettings: (section) => http.delete(`/settings/${section}`).then((r) => r.data),
-  modelCatalog: () => get("/config/models"),
   uploadLimits: () => get("/config/upload"),
 
   // Documents
@@ -97,7 +96,6 @@ export const api = {
   // Retrieval + RAG (LLM calls can take a while: long timeouts)
   ragOptions: () => get("/rag/options"),
   search: (body) => post("/retrieval/search", body, { timeout: 120_000 }),
-  answer: (body) => post("/rag/answer", body, { timeout: 180_000 }),
   chatSessions: () => get("/chat/sessions"),
   chatSession: (id) => get(`/chat/sessions/${id}`),
   createChat: (body = {}) => post("/chat/sessions", body),
@@ -109,7 +107,6 @@ export const api = {
   datasets: () => get("/datasets"),
   dataset: (id) => get(`/datasets/${id}`),
   createDataset: (body) => post("/datasets", body),
-  updateDataset: (id, body) => http.patch(`/datasets/${id}`, body).then((r) => r.data),
   deleteDataset: (id) => http.delete(`/datasets/${id}`).then(() => null),
   addQuestion: (id, body) => post(`/datasets/${id}/questions`, body),
   updateQuestion: (id, qid, body) => http.put(`/datasets/${id}/questions/${qid}`, body).then((r) => r.data),
@@ -123,10 +120,8 @@ export const api = {
 
   // Experiments, runs, comparisons
   experiments: () => get("/experiments"),
-  experiment: (id) => get(`/experiments/${id}`),
   createExperiment: (body) => post("/experiments", body),
   createRetrievalMatrix: (body) => post("/experiments/retrieval-matrix", body),
-  updateExperiment: (id, body) => http.patch(`/experiments/${id}`, body).then((r) => r.data),
   deleteExperiment: (id) => http.delete(`/experiments/${id}`).then(() => null),
   startRun: (id) => post(`/experiments/${id}/runs`),
   runs: () => get("/runs"),

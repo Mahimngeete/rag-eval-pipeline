@@ -18,7 +18,6 @@ from sqlalchemy.orm import Session
 from app.api.deps import get_embedding_registry, get_llm_registry, get_reranker_registry
 from app.core.config import AppConfig, Settings, get_app_config, get_settings
 from app.core.errors import NotFoundError
-from app.db.base import as_utc
 from app.db.models.settings import ProviderActivity
 from app.db.session import get_session
 from app.services.providers.check import API_PROVIDERS, check_provider, model_listing
@@ -43,7 +42,7 @@ PROVIDERS: list[dict[str, Any]] = [
 def _connection(row: ProviderActivity | None) -> dict[str, Any] | None:
     if row is None:
         return None
-    success, error = as_utc(row.last_success_at), as_utc(row.last_error_at)
+    success, error = row.last_success_at, row.last_error_at
     ok_last = success is not None and (error is None or success >= error)
     return {
         "status": "reachable" if ok_last else (row.last_error_code or "error"),
@@ -74,7 +73,7 @@ def _activity(row: ProviderActivity | None) -> tuple[dict | None, dict | None]:
             "message": row.last_error_message,
             "failure_count": row.failure_count,
             "after_last_success": row.last_success_at is None
-            or as_utc(row.last_error_at) > as_utc(row.last_success_at),
+            or row.last_error_at > row.last_success_at,
         }
         if row.last_error_at
         else None
@@ -192,7 +191,7 @@ def verify(
 ) -> dict[str, Any]:
     """Send ONE minimal real request to a catalog model (costs a few tokens).
 
-    LLM: a one-word reply, ``max_tokens`` = 16. Embedding: one short query, cache bypassed.
+    LLM: a one-word reply, at most 256 output tokens. Embedding: one short query, cache bypassed.
     Success marks the model verified; a failure is recorded and returned (``ok: false``)
     with its error code. The model is never substituted.
     """

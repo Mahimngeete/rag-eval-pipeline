@@ -1,14 +1,14 @@
 import { Badge } from "../ui/primitives";
 import { formatNumber } from "../../lib/format";
 
-export const ANSWER_STATUS = {
+const ANSWER_STATUS = {
   grounded: { label: "Grounded · cited", tone: "ok" },
   insufficient_context: { label: "Insufficient context", tone: "warn" },
   ungrounded: { label: "Withheld · no valid citation", tone: "error" },
 };
 
 /** Answer text with [n] markers rendered as buttons that open source n. */
-export function AnswerText({ text, onCite, citedNumbers }) {
+function AnswerText({ text, onCite, citedNumbers }) {
   const parts = text.split(/(\[\d+\])/g);
   return (
     <p className="whitespace-pre-wrap text-sm leading-relaxed">
@@ -40,7 +40,7 @@ function usageText(u) {
   return `${formatNumber(u.input_tokens)} in · ${formatNumber(u.output_tokens)} out tokens`;
 }
 
-export function MetricsStrip({ trace }) {
+function MetricsStrip({ trace }) {
   const t = trace.timings_ms ?? {};
   const items = [
     ["Retrieval", t.retrieval],

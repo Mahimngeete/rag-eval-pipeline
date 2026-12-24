@@ -14,7 +14,7 @@ const CONNECTION = {
   error: ["error", "error"],
 };
 
-export function ConnectionBadge({ connection }) {
+function ConnectionBadge({ connection }) {
   if (!connection) return <Badge tone="neutral">not checked</Badge>;
   const [tone, label] = CONNECTION[connection.status] ?? ["error", connection.status];
   return <Badge tone={tone}>{label}</Badge>;

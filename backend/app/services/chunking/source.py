@@ -9,8 +9,7 @@ guessed.
 from __future__ import annotations
 
 from collections.abc import Iterable
-from dataclasses import dataclass, field
-from typing import Any
+from dataclasses import dataclass
 
 # A single newline, deliberately NOT a paragraph break: text (and sentences) flow across
 # page boundaries in real documents. If pages were joined with "\n\n" - the recursive
@@ -66,7 +65,6 @@ class ChunkDraft:
     char_end: int
     pages: list[int]
     token_count: int | None = None
-    metadata: dict[str, Any] = field(default_factory=dict)
 
     @property
     def page_start(self) -> int | None:

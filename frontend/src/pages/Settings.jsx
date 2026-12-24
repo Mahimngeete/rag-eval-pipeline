@@ -3,6 +3,7 @@ import SettingsCard from "../components/settings/SettingsCard";
 import { Badge, Card, ErrorState, PageHeader, Spinner } from "../components/ui/primitives";
 import { useHealth } from "../hooks/useBackend";
 import { useProviders, useSettings } from "../hooks/useSettings";
+import { COMPONENT_LABEL } from "../lib/format";
 import {
   CHUNKING_GROUPS,
   DEFAULT_STRATEGY_FIELD,
@@ -12,7 +13,6 @@ import {
   modelOptions,
 } from "../lib/settingsFields";
 
-const COMPONENT_LABEL = { database: "Database (SQLite)", vector_store: "Vector store (ChromaDB)" };
 const ENV_KEYS = {
   embedding: ["RAGBENCH_EMBEDDING_DEVICE", "RAGBENCH_LOCAL_EMBEDDING_BATCH_SIZE", "RAGBENCH_GEMINI_EMBEDDING_BATCH_SIZE", "RAGBENCH_INDEX_BATCH_SIZE", "RAGBENCH_EMBEDDING_CACHE_ENABLED", "RAGBENCH_ENABLED_EMBEDDING_PROVIDERS"],
   llm: ["RAGBENCH_ENABLED_LLM_PROVIDERS", "RAGBENCH_REQUEST_TIMEOUT_S", "RAGBENCH_MAX_RETRIES"],

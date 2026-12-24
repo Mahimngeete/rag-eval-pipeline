@@ -49,12 +49,6 @@ def init_engine(url: str) -> Engine:
     return _engine
 
 
-def get_engine() -> Engine:
-    if _engine is None:
-        raise RuntimeError("Database engine not initialised; call init_engine() first")
-    return _engine
-
-
 def get_sessionmaker() -> sessionmaker[Session]:
     if _SessionLocal is None:
         raise RuntimeError("Database engine not initialised; call init_engine() first")

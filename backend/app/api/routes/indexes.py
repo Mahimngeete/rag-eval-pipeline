@@ -132,13 +132,13 @@ def index_document(
         sf = get_sessionmaker()
         job_id = runner.submit(
             "index_document",
-            {"document_id": doc.id, "index_id": plan.index_id},
+            {"document_id": document_id, "index_id": plan.index_id},
             lambda ctx: indexing.run_index_job(
                 sf,
                 store,
                 registry,
                 plan,
-                doc.id,
+                document_id,
                 presets=cfg.presets,
                 batch_size=settings.index_batch_size,
                 progress=ctx.progress,

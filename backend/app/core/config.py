@@ -41,15 +41,20 @@ class Settings(BaseSettings):
     database_url: str | None = None  # defaults to sqlite file inside data_dir
     auto_migrate: bool = True
 
+    # Host headers the API answers to. The API has no login, so a web page must not be able to
+    # reach it through a domain name that resolves to this computer (DNS rebinding).
+    allowed_hosts: Annotated[list[str], NoDecode] = Field(
+        default_factory=lambda: ["localhost", "127.0.0.1"]
+    )
     cors_origins: Annotated[list[str], NoDecode] = Field(
         default_factory=lambda: ["http://localhost:5173"]
     )
 
-    max_upload_mb: int = 25
-    max_files_per_upload: int = 20
-    preview_max_chunks: int = 2000  # chunk previews beyond this are truncated (flagged)
+    max_upload_mb: int = Field(25, ge=1)
+    max_files_per_upload: int = Field(20, ge=1)
+    preview_max_chunks: int = Field(2000, ge=1)  # longer previews are truncated (flagged)
 
-    job_workers: int = 2
+    job_workers: int = Field(2, ge=1)
     jobs_inline: bool = False  # run background jobs synchronously (tests)
 
     # Embeddings
@@ -58,10 +63,11 @@ class Settings(BaseSettings):
         default_factory=lambda: ["fastembed", "sentence_transformers", "gemini"]
     )
     embedding_cache_enabled: bool = True
-    local_embedding_batch_size: int = 32
-    gemini_embedding_batch_size: int = 100
-    index_batch_size: int = 64
-    # Generation + reranking (Phase 4).
+    local_embedding_batch_size: int = Field(32, ge=1)
+    gemini_embedding_batch_size: int = Field(100, ge=1)
+    index_batch_size: int = Field(64, ge=1)  # chunks per embed+store step (progress granularity)
+
+    # Generation + reranking
     enabled_llm_providers: Annotated[list[str], NoDecode] = Field(
         default_factory=lambda: ["groq", "gemini"]
     )
@@ -69,7 +75,8 @@ class Settings(BaseSettings):
         default_factory=lambda: ["cross_encoder"]
     )
     reranker_device: Literal["cpu", "cuda"] = "cpu"
-    reranker_batch_size: int = 32  # chunks per embed+store step (progress granularity)
+    reranker_batch_size: int = Field(32, ge=1)
+
     allowed_extensions: Annotated[list[str], NoDecode] = Field(
         default_factory=lambda: [".pdf", ".txt", ".docx", ".md"]
     )
@@ -79,12 +86,13 @@ class Settings(BaseSettings):
     groq_api_key: SecretStr | None = Field(default=None, alias="GROQ_API_KEY")
 
     # Reliability knobs for external calls.
-    request_timeout_s: float = 60.0
-    max_retries: int = 5
-    retry_base_delay_s: float = 1.0
-    retry_max_delay_s: float = 30.0
+    request_timeout_s: float = Field(60.0, gt=0)
+    max_retries: int = Field(5, ge=1)  # attempts in total, including the first one
+    retry_base_delay_s: float = Field(1.0, ge=0)
+    retry_max_delay_s: float = Field(30.0, ge=0)
 
     @field_validator(
+        "allowed_hosts",
         "cors_origins",
         "allowed_extensions",
         "enabled_embedding_providers",

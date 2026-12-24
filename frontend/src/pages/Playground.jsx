@@ -204,6 +204,7 @@ function PlaygroundView({ options, indexes }) {
                 value={sessionId ?? ""}
                 onChange={(v) => {
                   setSessionId(v || null);
+                  delChat.reset();
                   setSelectedId(null);
                   setRetrievalTrace(null);
                 }}
@@ -220,7 +221,9 @@ function PlaygroundView({ options, indexes }) {
           <div className="space-y-4">
             {noIndex && <NotIndexedHelp indexes={indexes} />}
             {chat.isLoading && <Spinner label="Loading conversation" />}
-            {messages.length === 0 && !noIndex && !send.isPending && (
+            {chat.isError && <ErrorState error={chat.error} />}
+            {delChat.isError && <ErrorState error={delChat.error} />}
+            {messages.length === 0 && !noIndex && !send.isPending && !chat.isLoading && !chat.isError && (
               <p className="text-sm text-muted">Start a conversation. Follow-up questions are rewritten into standalone search queries using the history.</p>
             )}
             <ChatThread messages={messages} selectedId={selected?.id} onSelect={(id) => { setSelectedId(id); setRetrievalTrace(null); }} onCite={onCite} />

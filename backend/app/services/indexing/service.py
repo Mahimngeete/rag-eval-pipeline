@@ -23,7 +23,7 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
 
-from app.core.errors import AppError, ConflictError, ValidationFailedError
+from app.core.errors import AppError, ConflictError, NotFoundError, ValidationFailedError
 from app.core.hashing import config_hash
 from app.core.secrets import redact
 from app.db.base import utcnow
@@ -32,6 +32,7 @@ from app.db.models import (
     ChunkingConfig,
     Document,
     EmbeddingConfig,
+    Experiment,
     IndexDocument,
     IndexStatus,
     VectorIndex,
@@ -197,11 +198,12 @@ def request_indexing(
             IndexDocument.index_id == index.id, IndexDocument.document_id == doc.id
         )
     )
+    in_progress = ConflictError(
+        "This document is already being indexed with this configuration",
+        details={"index_id": index.id},
+    )
     if entry is not None and entry.status in IndexStatus.ACTIVE:
-        raise ConflictError(
-            "This document is already being indexed with this configuration",
-            details={"index_id": index.id},
-        )
+        raise in_progress
     if entry is not None and entry.status == IndexStatus.INDEXED and not force:
         present = store.count(index.collection_name, doc.id)
         if present == entry.chunk_count and present > 0:
@@ -217,7 +219,11 @@ def request_indexing(
         entry = IndexDocument(index_id=index.id, document_id=doc.id)
         session.add(entry)
     entry.status, entry.error = IndexStatus.QUEUED, None
-    session.commit()
+    try:
+        session.commit()
+    except IntegrityError as exc:  # an identical request added the entry first
+        session.rollback()
+        raise in_progress from exc
     return IndexRequestOutcome(index, entry, reused=False)
 
 
@@ -381,9 +387,11 @@ def run_index_job(
                     IndexDocument.index_id == plan.index_id, IndexDocument.document_id == doc_id
                 )
             )
-            msg = exc.message if isinstance(exc, AppError) else f"{type(exc).__name__}: {exc}"
+            msg = redact(
+                exc.message if isinstance(exc, AppError) else f"{type(exc).__name__}: {exc}"
+            )[:2000]
             if entry is not None:
-                entry.status, entry.error = IndexStatus.FAILED, redact(msg)[:2000]
+                entry.status, entry.error = IndexStatus.FAILED, msg
                 entry.chunk_count = 0
                 entry.stats = {**stats, "error_code": getattr(exc, "code", type(exc).__name__)}
                 s.commit()
@@ -420,8 +428,6 @@ def purge_document_vectors(session: Session, store: VectorStore, doc_id: str) ->
 def delete_index(session: Session, store: VectorStore, index_id: str) -> None:
     index = session.get(VectorIndex, index_id)
     if index is None:
-        from app.core.errors import NotFoundError
-
         raise NotFoundError("Index not found", details={"index_id": index_id})
     active = session.scalar(
         select(IndexDocument.id).where(
@@ -430,8 +436,6 @@ def delete_index(session: Session, store: VectorStore, index_id: str) -> None:
     )
     if active:
         raise ConflictError("Index has documents being indexed; try again when they finish")
-    from app.db.models import Experiment
-
     used = session.scalar(
         select(func.count()).select_from(Experiment).where(Experiment.index_id == index_id)
     )

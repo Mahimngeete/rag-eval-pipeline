@@ -16,7 +16,6 @@ from fastapi import APIRouter, Depends
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.db.base import as_utc
 from app.db.models import (
     Chunk,
     Dataset,
@@ -218,7 +217,7 @@ def _problems(session: Session, pairs, datasets) -> list[dict[str, Any]]:
         .order_by(ProviderActivity.last_error_at.desc())
         .limit(RECENT)
     ):
-        if act.last_success_at and as_utc(act.last_success_at) > as_utc(act.last_error_at):
+        if act.last_success_at and act.last_success_at > act.last_error_at:
             continue  # recovered since
         target = act.provider + (f"/{act.model}" if act.model else "")
         items.append(

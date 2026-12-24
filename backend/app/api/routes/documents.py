@@ -46,7 +46,7 @@ def submit_processing(runner: JobRunner, settings: Settings, doc_id: str) -> str
 
 
 @router.post("/upload", response_model=UploadResponse)
-async def upload_documents(
+def upload_documents(
     files: list[UploadFile] = File(..., description="One or more PDF/DOCX/TXT/MD files"),
     session: Session = Depends(get_session),
     settings: Settings = Depends(get_settings),
@@ -63,8 +63,7 @@ async def upload_documents(
     results: list[UploadResult] = []
     for f in files:
         # Read at most limit+1 bytes: enough to detect "too large" without unbounded memory.
-        data = await f.read(settings.max_upload_bytes + 1)
-        await f.close()
+        data = f.file.read(settings.max_upload_bytes + 1)
         outcome = docs.register_upload(session, settings, f.filename or "", data)
         job_id = None
         if outcome.status == "created" and outcome.document is not None:

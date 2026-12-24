@@ -16,7 +16,7 @@ function Stat({ label, value }) {
   );
 }
 
-export function ChunkCard({ chunk, paginated, selected, onSelect }) {
+function ChunkCard({ chunk, paginated, selected, onSelect }) {
   return (
     <button
       type="button"

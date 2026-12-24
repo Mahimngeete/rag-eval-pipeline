@@ -3,17 +3,18 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { api } from "../api/client";
-import { ThemeProvider } from "../context/ThemeContext";
+import { ThemeProvider } from "../context/ThemeProvider";
 import IndexPanel from "../components/indexes/IndexPanel";
 import ChunkExplorer from "./ChunkExplorer";
+import DocumentDetail from "./DocumentDetail";
 import Documents from "./Documents";
 
 vi.mock("../api/client", () => ({
   api: {
     health: vi.fn(),
-    modelCatalog: vi.fn(),
     uploadLimits: vi.fn(),
     documents: vi.fn(),
+    document: vi.fn(),
     pages: vi.fn(),
     uploadDocuments: vi.fn(),
     reprocessDocument: vi.fn(),
@@ -99,7 +100,6 @@ function renderAt(path, element, routePath) {
 beforeEach(() => {
   vi.clearAllMocks();
   api.uploadLimits.mockResolvedValue({ max_upload_mb: 25, max_files_per_upload: 20, allowed_extensions: [".pdf", ".txt"] });
-  api.modelCatalog.mockResolvedValue({ llm: [], embedding: [{ provider: "fastembed", model: "BAAI/bge-small-en-v1.5", label: "BGE" }], reranker: [] });
   api.indexes.mockResolvedValue([]);
   api.documentIndexes.mockResolvedValue([]);
   api.embeddingProviders.mockResolvedValue(providers);
@@ -289,5 +289,24 @@ describe("Vector indexes", () => {
     renderAt("/documents/d1", <IndexPanel docId="d1" />, "/documents/:id");
     expect(await screen.findByText(/rate limited after retries/)).toBeInTheDocument();
     expect(screen.getByText("(rate_limited)")).toBeInTheDocument();
+  });
+});
+
+describe("Document detail", () => {
+  it("keeps the dialog open and shows why a delete failed", async () => {
+    api.document.mockResolvedValue({
+      id: "d1", filename: "policy.pdf", original_filename: "policy.pdf", file_type: "pdf", status: "processed", size_bytes: 10, page_count: 1,
+      metadata: {}, uploaded_at: "2026-12-21T10:00:00Z", indexing: { indexed: 0, in_progress: 0, failed: 0 },
+    });
+    api.pages.mockResolvedValue({ paginated: true, pages: [] });
+    api.documentIndexes.mockResolvedValue([]);
+    api.chunkStrategies.mockResolvedValue(strategies);
+    api.indexes.mockResolvedValue([]);
+    api.deleteDocument.mockRejectedValue(new Error("The file is in use"));
+    renderAt("/documents/d1", <DocumentDetail />, "/documents/:id");
+    fireEvent.click(await screen.findByRole("button", { name: "Delete" }));
+    const dialog = await screen.findByRole("dialog");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Delete" }));
+    expect(await within(dialog).findByText("The file is in use")).toBeInTheDocument();
   });
 });

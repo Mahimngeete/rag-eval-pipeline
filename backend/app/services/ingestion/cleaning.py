@@ -27,9 +27,9 @@ _LIGATURES = str.maketrans(
     {"ﬀ": "ff", "ﬁ": "fi", "ﬂ": "fl", "ﬃ": "ffi", "ﬄ": "ffl", "ﬅ": "st", "ﬆ": "st"}
 )
 # Exotic spaces -> plain space.
-_SPACES = re.compile(r"[   -   　]")
+_SPACES = re.compile(r"[\u00a0\u1680\u2000-\u200a\u202f\u205f\u3000]")
 # Invisible characters that carry no meaning for retrieval (ZWSP, word joiner, BOM, soft hyphen).
-_INVISIBLE = re.compile(r"[​⁠﻿­]")
+_INVISIBLE = re.compile(r"[\u200b\u2060\ufeff\u00ad]")
 _INTERNAL_SPACE_RUN = re.compile(r"(?<=\S)[ \t]{2,}")
 _TRAILING_WS = re.compile(r"[ \t]+$", re.MULTILINE)
 _EXCESS_BLANK_LINES = re.compile(r"\n{3,}")
@@ -50,7 +50,12 @@ def remove_control_chars(text: str) -> str:
 
 
 def normalize_line_breaks(text: str) -> str:
-    return text.replace("\r\n", "\n").replace("\r", "\n").replace(" ", "\n").replace(" ", "\n\n")
+    return (
+        text.replace("\r\n", "\n")
+        .replace("\r", "\n")
+        .replace("\u2028", "\n")
+        .replace("\u2029", "\n\n")
+    )
 
 
 def normalize_whitespace(text: str) -> str:

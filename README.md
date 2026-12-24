@@ -12,7 +12,7 @@
 ![ChromaDB](https://img.shields.io/badge/Vector_store-ChromaDB-5A67D8)
 ![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue)
 
-[Preview](#preview) · [Results](#evaluation-and-benchmarking) · [Architecture](#system-architecture) · [Setup](#installation-and-setup) · [API](#api-documentation) · [Limitations](#limitations)
+[Preview](#preview) · [Results](#evaluation-and-benchmarking) · [Architecture](#system-architecture) · [Setup](#installation-and-setup) · [API](#api-documentation) · [Troubleshooting](#troubleshooting) · [Limitations](#limitations)
 
 </div>
 
@@ -251,7 +251,7 @@ uv sync
 uv run uvicorn app.main:app
 ```
 
-The database is created automatically. Interactive API docs: <http://localhost:8000/docs>
+Interactive API docs: <http://localhost:8000/docs>
 
 **3. Start the frontend** in a second terminal
 
@@ -268,6 +268,19 @@ Open <http://localhost:5173>.
 2. Open a document and press **Index**.
 3. **RAG Playground:** ask "Can I get my money back if I change my mind?". Without an LLM key, use **Retrieve only**.
 
+### Database
+
+There is nothing to install or create. On first start the backend creates a SQLite file, `data/ragbench.db`, and applies the Alembic migrations; later starts apply only new ones. Vectors, uploads and model files are also kept in `data/`.
+
+To run migrations yourself, set `RAGBENCH_AUTO_MIGRATE=false` and use:
+
+```bash
+cd backend
+uv run alembic upgrade head
+```
+
+To back up your work, stop the backend and copy `data/`. To start again with an empty database, stop the backend and move `data/` away, or point `RAGBENCH_DATA_DIR` at another folder.
+
 ### Reproduce the sample benchmark
 
 With the backend running:
@@ -282,11 +295,20 @@ It uploads and indexes the sample, runs eight experiments and prints the table. 
 ### Tests
 
 ```bash
-cd backend  && uv run pytest && uv run ruff check .
-cd frontend && npm test && npm run lint && npm run build
+cd backend
+uv run pytest
+uv run ruff check .
+uv run ruff format --check .
 ```
 
-The default tests use fake models and make no paid calls.
+```bash
+cd frontend
+npm test
+npm run lint
+npm run build
+```
+
+The default tests use fake models and make no paid calls. Two groups are opt-in: `uv run pytest -m models` downloads and runs the real local models, and `uv run pytest -m live` calls Groq and Gemini with your keys.
 
 ### Docker
 
@@ -294,7 +316,7 @@ Not available yet. It is on the [roadmap](#future-improvements).
 
 ## Environment variables
 
-All variables are optional. [`.env.example`](.env.example) lists them with comments.
+All variables are optional and are read once, when the backend starts. [`.env.example`](.env.example) lists them with comments.
 
 | Variable | Default | Purpose |
 |---|---|---|
@@ -302,12 +324,24 @@ All variables are optional. [`.env.example`](.env.example) lists them with comme
 | `GEMINI_API_KEY` | blank | Default LLM judge, Gemini models. [Get a key](https://aistudio.google.com/apikey) |
 | `RAGBENCH_DATA_DIR` | `./data` | Database, vectors, uploads and model files |
 | `RAGBENCH_CORS_ORIGINS` | `http://localhost:5173` | Allowed browser origins |
+| `RAGBENCH_ALLOWED_HOSTS` | `localhost,127.0.0.1` | Host names the API answers to |
+| `RAGBENCH_AUTO_MIGRATE` | `true` | Apply database migrations at startup |
 | `RAGBENCH_MAX_UPLOAD_MB` | `25` | Upload limit per file |
 | `RAGBENCH_EMBEDDING_DEVICE`, `RAGBENCH_RERANKER_DEVICE` | `cpu` | `cpu` or `cuda` (needs a CUDA build of PyTorch) |
 | `RAGBENCH_MAX_RETRIES`, `RAGBENCH_REQUEST_TIMEOUT_S` | `5`, `60` | Provider calls |
 | `RAGBENCH_LOG_LEVEL`, `RAGBENCH_LOG_JSON` | `INFO`, `false` | Logging |
 
-Models and pipeline defaults are in [`configs/`](configs/) and on the Settings page. Keys stay on the server and are never sent to the browser.
+Keys stay on the server and are never sent to the browser.
+
+**Pipeline configuration** is separate from the environment:
+
+| File | Contents |
+|---|---|
+| [`configs/models.yaml`](configs/models.yaml) | Embedding, LLM and reranker models offered in the interface, and the defaults |
+| [`configs/presets.yaml`](configs/presets.yaml) | Default chunking, retrieval, generation and evaluation settings |
+| [`configs/pricing.yaml`](configs/pricing.yaml) | Optional token prices, used for cost estimates |
+
+Changes made on the **Settings** page are stored in the database and override these files; **Reset** returns to the file values. If the backend runs on another address, set `VITE_BACKEND_URL` before `npm run dev` (default `http://localhost:8000`) and add its host name to `RAGBENCH_ALLOWED_HOSTS`.
 
 ## API documentation
 
@@ -368,7 +402,7 @@ Shortened response:
 │   │   └── services/         # ingestion, chunking, embeddings, indexing, vectorstore,
 │   │                         # retrieval, rag, generation, evaluation, experiments, jobs
 │   ├── alembic/              # Database migrations
-│   ├── tests/                # Unit, integration, evaluation; opt-in live tests
+│   ├── tests/                # Unit and integration tests; opt-in live tests
 │   └── pyproject.toml        # Dependencies, locked in uv.lock
 ├── frontend/
 │   └── src/                  # api, components, context, hooks, lib, pages
@@ -414,9 +448,24 @@ Runtime files go to `data/`, which Git ignores.
 
 </details>
 
+## Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| The interface shows **offline** | Start the backend, and check that <http://localhost:8000/api/health> answers |
+| `Invalid host header` (HTTP 400) | You opened the API under another name. Add it to `RAGBENCH_ALLOWED_HOSTS` and restart |
+| The backend stops with a validation error | A value in `.env` is out of range; the message names the setting |
+| A key in `.env` is ignored | `.env` must be in the repository root. Restart the backend after changing it |
+| A document does not appear in the Playground | Uploading does not index. Open the document and press **Index** |
+| A PDF has empty pages | The pages are scanned images. There is no OCR |
+| The first indexing or question is slow | The local models are downloaded and loaded on first use |
+| `cuda` is reported as unavailable | The locked PyTorch build is CPU-only. Set the device to `cpu` |
+
+Each error message includes a request id that you can find in the backend log.
+
 ## Limitations
 
-- **Local, single-user tool.** There is no login or user separation. Do not expose it to a network.
+- **Local, single-user tool.** There is no login or user separation. Do not expose it to a network. The API refuses unknown host names, but another website open in your browser could still send it a simple request, such as an upload, without being able to read the reply.
 - **Small benchmarks.** One paper and one small sample cannot show how a configuration does on your documents.
 - **Answer quality is unmeasured.** The judge metrics have not been run with a real model.
 - **Tables become plain text** and are harder to retrieve. There is no OCR.
@@ -425,7 +474,6 @@ Runtime files go to `data/`, which Git ignores.
 - **CPU speed.** On the development laptop, retrieval with reranking took about 0.3 to 4 seconds per question, depending on chunk size and load.
 - **One process.** Jobs, rate limits and caches live in memory, so several server copies are not supported.
 - **External LLMs.** With Groq or Gemini, your question and the retrieved text leave your machine.
-- **Times** of stored records may appear in UTC, not local time.
 
 ## Future improvements
 
@@ -462,4 +510,4 @@ Licensed under the [GNU Affero General Public License v3.0](LICENSE). It fits th
 
 **[Mahimngeete](https://github.com/Mahimngeete)**
 
-Developed with the help of an AI coding assistant (Claude Code), which is credited as co-author in the commit history.
+Developed with the help of an AI coding assistant (Claude Code).

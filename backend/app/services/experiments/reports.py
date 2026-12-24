@@ -32,6 +32,14 @@ SERIES = [
 TEXT = "#334155"
 
 
+def _text_cell(value: str | None) -> str | None:
+    """Questions, answers and errors are untrusted text: a leading apostrophe stops a
+    spreadsheet from running a cell such as ``=HYPERLINK(...)`` as a formula."""
+    if value and value.lstrip(" ")[:1] in ("=", "+", "-", "@", "\t", "\r"):
+        return f"'{value}"
+    return value
+
+
 def results_csv(rows: list[dict[str, Any]], k_values: list[int]) -> str:
     """One row per question: ground truth, outcome, every metric, failure tags."""
     retrieval_keys = sorted({k for r in rows for k in (r["retrieval_metrics"].get("values") or {})})
@@ -53,7 +61,7 @@ def results_csv(rows: list[dict[str, Any]], k_values: list[int]) -> str:
             "reference_answer",
             "first_relevant_rank",
             *retrieval_keys,
-            *[f"{k}" for k in answer_keys],
+            *answer_keys,
             *[f"{k}_status" for k in answer_keys],
             "latency_total_ms",
             "input_tokens",
@@ -68,16 +76,16 @@ def results_csv(rows: list[dict[str, Any]], k_values: list[int]) -> str:
         w.writerow(
             [
                 r["question_id"],
-                q.get("external_id"),
-                q.get("question"),
+                _text_cell(q.get("external_id")),
+                _text_cell(q.get("question")),
                 q.get("question_type"),
                 q.get("difficulty"),
                 r["execution_status"],
-                r["error"],
+                _text_cell(r["error"]),
                 r["answer_status"],
                 (r["refusal"] or {}).get("outcome"),
-                r["generated_answer"],
-                r["reference_answer"],
+                _text_cell(r["generated_answer"]),
+                _text_cell(r["reference_answer"]),
                 r["retrieval_metrics"].get("first_relevant_rank"),
                 *[rv.get(k) for k in retrieval_keys],
                 *[(am.get(k) or {}).get("value") for k in answer_keys],

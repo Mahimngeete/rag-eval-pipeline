@@ -1,6 +1,7 @@
 import { Field, NumberInput, SegmentedControl, Select } from "../ui/controls";
 import { Badge, Spinner } from "../ui/primitives";
 import { useIndexDetail } from "../../hooks/useRag";
+import { indexLabel } from "../../lib/format";
 
 function Section({ title, children, aside }) {
   return (
@@ -21,12 +22,6 @@ function Toggle({ checked, onChange, label, disabled }) {
       {label}
     </label>
   );
-}
-
-export function indexLabel(i) {
-  const p = i.chunking_params ?? {};
-  const size = p.chunk_size ? ` ${p.chunk_size}/${p.chunk_overlap}` : "";
-  return `${i.embedding_model.split("/").pop()} · ${i.chunking_strategy}${size} · ${i.distance_metric} · ${i.documents_indexed} doc${i.documents_indexed === 1 ? "" : "s"}`;
 }
 
 function DocumentFilter({ indexId, documentsIndexed, value, onChange }) {

@@ -1,15 +1,14 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import App from "./App";
 import { NAV_ITEMS } from "./components/layout/navItems";
-import { ThemeProvider } from "./context/ThemeContext";
+import { ThemeProvider } from "./context/ThemeProvider";
 
 vi.mock("./api/client", () => ({
   api: {
     health: vi.fn().mockRejectedValue({ code: "network_error", message: "offline" }),
-    modelCatalog: vi.fn().mockResolvedValue({ llm: [], embedding: [], reranker: [] }),
     overview: vi.fn().mockRejectedValue({ code: "network_error", message: "offline" }),
     providers: vi.fn().mockRejectedValue({ code: "network_error", message: "offline" }),
   },
@@ -27,6 +26,10 @@ function renderAt(path) {
     </QueryClientProvider>,
   );
 }
+
+// Pages are lazy-loaded, and the first import of the charts library can take longer than one
+// test may on a busy machine. Loading it here keeps the assertions about rendering only.
+beforeAll(() => import("./pages/Overview"), 60_000);
 
 describe("App shell", () => {
   it("renders all eight navigation entries", () => {
@@ -60,7 +63,6 @@ describe("App shell", () => {
 
   it("reports an unreachable backend on the Overview instead of showing numbers", async () => {
     renderAt("/");
-    // The page is lazy-loaded: allow for the first dynamic import under a busy test run.
-    expect(await screen.findByText("offline", {}, { timeout: 15000 })).toBeInTheDocument();
+    expect(await screen.findByText("offline")).toBeInTheDocument();
   });
 });

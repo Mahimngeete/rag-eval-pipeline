@@ -31,13 +31,12 @@ from app import __version__
 from app.core.config import AppConfig
 from app.core.errors import AppError, ConflictError, NotFoundError, ValidationFailedError
 from app.core.hashing import config_hash
-from app.core.model_registry import ModelRegistry, split_ref
+from app.core.model_registry import ModelRegistry
 from app.core.secrets import redact
 from app.db.base import utcnow
 from app.db.models import (
     Chunk,
     ChunkingConfig,
-    Dataset,
     Document,
     EmbeddingConfig,
     EvaluationResult,
@@ -155,15 +154,6 @@ def _catalog_params(cfg: AppConfig, provider: str, model: str) -> dict[str, Any]
     return dict(entry.params) if entry else {}
 
 
-def _keep_nulls(r: Any) -> dict[str, Any]:
-    sent = r.model_fields_set
-    return {
-        k: None
-        for k in ("similarity_threshold", "document_ids")
-        if k in sent and getattr(r, k) is None
-    }
-
-
 # ----------------------------------------------------------------------------- create
 
 
@@ -190,7 +180,7 @@ def build_configuration(
     ec = session.get(EmbeddingConfig, index.embedding_config_id)
     assert cc is not None and ec is not None
     indexed = indexed_document_ids(session, index.id)
-    overrides = req.retrieval.model_dump(exclude_none=True) | _keep_nulls(req.retrieval)
+    overrides = req.retrieval.overrides()
     scope = sorted(set(overrides.get("document_ids") or indexed))
     if not scope:
         raise ValidationFailedError(
@@ -923,11 +913,3 @@ def run_summary(run: EvaluationRun, configuration: dict[str, Any]) -> dict[str, 
         "started_at": run.started_at,
         "finished_at": run.finished_at,
     }
-
-
-def default_judge_ref(cfg: AppConfig) -> tuple[str, str] | None:
-    return split_ref(cfg.models.defaults.get("judge"))
-
-
-def dataset_of(session: Session, exp: Experiment) -> Dataset | None:
-    return session.get(Dataset, exp.dataset_id)

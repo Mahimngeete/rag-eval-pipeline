@@ -21,11 +21,6 @@ export function useAvailableEmbeddingOptions() {
   return { ...q, options };
 }
 
-export function splitModelKey(key) {
-  const [provider, ...rest] = key.split("/");
-  return { provider, model: rest.join("/") };
-}
-
 export function useDocumentIndexes(docId) {
   const qc = useQueryClient();
   return useQuery({

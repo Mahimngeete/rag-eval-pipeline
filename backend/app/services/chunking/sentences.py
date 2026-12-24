@@ -63,6 +63,19 @@ _LIST_ITEM = re.compile(r"\n(?=[ \t]*(?:[-*•▪◦]|\d{1,3}[.)])\s)")
 _SENT_END = re.compile(r"[.!?…]+[\"'”’)\]]*(?=\s+[\"'“‘(\[]?[A-Z0-9À-ÖØ-Þ])")
 
 
+def _word_before(text: str, end: int) -> str:
+    """The run of word characters and dots ending at ``end`` (or just before a newline there).
+
+    Scans backwards from ``end``, so the cost is the word's length, not the text's.
+    """
+    if end and text[end - 1] == "\n":
+        end -= 1
+    start = end
+    while start and (text[start - 1].isalnum() or text[start - 1] in "_."):
+        start -= 1
+    return text[start:end]
+
+
 def _split_points(text: str) -> list[int]:
     points: set[int] = set()
     for m in _PARAGRAPH.finditer(text):
@@ -70,8 +83,7 @@ def _split_points(text: str) -> list[int]:
     for m in _LIST_ITEM.finditer(text):
         points.add(m.end())
     for m in _SENT_END.finditer(text):
-        word = re.search(r"([\w.]+)$", text[: m.start()])
-        token = (word.group(1) if word else "").lower().rstrip(".")
+        token = _word_before(text, m.start()).lower().rstrip(".")
         if token in _ABBREVIATIONS or (len(token) == 1 and token.isalpha()):
             continue
         points.add(m.end())

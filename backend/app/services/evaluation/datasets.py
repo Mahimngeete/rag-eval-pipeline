@@ -237,7 +237,9 @@ def _apply(row: DatasetQuestion, q: QuestionIn) -> None:
     row.external_id = q.external_id
     row.question = q.question
     row.expected_answer = q.expected_answer
-    row.relevant = [r.model_dump() for r in q.relevant]
+    # JSON mode: page_grades keys become strings, exactly as they are read back from the
+    # database, so content_hash is the same before and after a reload.
+    row.relevant = [r.model_dump(mode="json") for r in q.relevant]
     row.relevant_chunks = dict(q.relevant_chunks)
     row.difficulty = q.difficulty
     row.question_type = q.question_type

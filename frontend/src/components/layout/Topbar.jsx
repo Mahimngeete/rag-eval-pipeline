@@ -1,4 +1,4 @@
-import { useTheme } from "../../context/ThemeContext";
+import { useTheme } from "../../hooks/useTheme";
 import { useHealth } from "../../hooks/useBackend";
 import Icon from "../ui/Icon";
 

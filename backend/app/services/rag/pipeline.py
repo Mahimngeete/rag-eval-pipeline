@@ -7,6 +7,7 @@ estimated: token usage is ``None`` when the provider does not report it.
 
 from __future__ import annotations
 
+import json
 import time
 from dataclasses import dataclass
 from typing import Any, Literal
@@ -27,7 +28,7 @@ from app.services.rag.citations import (
     strip_citations,
     validate_citations,
 )
-from app.services.rag.context import build_context
+from app.services.rag.context import build_context, neutralise
 from app.services.retrieval.rerank import Reranker
 from app.services.retrieval.service import RetrievalConfig, retrieve
 from app.services.vectorstore.chroma import VectorStore
@@ -99,7 +100,12 @@ def rewrite_query(
     resp = llm.generate(
         [
             Message("system", prompts.REWRITE_SYSTEM),
-            Message("user", prompts.REWRITE_USER.format(history=convo, question=question)),
+            Message(
+                "user",
+                prompts.REWRITE_USER.format(
+                    history=neutralise(convo), question=neutralise(question)
+                ),
+            ),
         ],
         temperature=0.0,
         max_tokens=200,
@@ -107,8 +113,6 @@ def rewrite_query(
     )
     ms = round((time.perf_counter() - t0) * 1000, 1)
     query, error = None, None
-    import json
-
     try:
         obj = json.loads(resp.text.strip().removeprefix("```json").removesuffix("```").strip())
         query = obj.get("query") if isinstance(obj, dict) else None
@@ -225,9 +229,7 @@ def run_rag(
         messages.append(
             Message(
                 "user",
-                prompts.ANSWER_USER.format(
-                    sources=ctx.block, question=question.replace("</question>", "‹/question>")
-                ),
+                prompts.ANSWER_USER.format(sources=ctx.block, question=neutralise(question)),
             )
         )
         t0 = time.perf_counter()

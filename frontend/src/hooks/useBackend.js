@@ -9,7 +9,3 @@ export function useHealth() {
     retry: false,
   });
 }
-
-export function useModelCatalog() {
-  return useQuery({ queryKey: ["config", "models"], queryFn: api.modelCatalog, staleTime: 300_000 });
-}

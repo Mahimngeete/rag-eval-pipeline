@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import pytest
 
+from app.core.errors import StorageError
 from app.services.embeddings.base import EmbeddingDimensionError
 from app.services.vectorstore.chroma import CollectionSpec, VectorStore
 
@@ -64,3 +65,20 @@ def test_missing_collections_and_drop_are_safe(store):
     store.drop("rb_t")
     store.drop("rb_t")
     assert store.count("rb_t") == 0
+
+
+def test_missing_collection_is_empty_but_other_failures_are_reported(store, monkeypatch):
+    """Regression: any Chroma failure used to be read as "no such collection" (0 vectors)."""
+    store.delete_document("rb_missing", "A")
+    store.drop("rb_missing")
+    assert store.count("rb_missing") == 0
+
+    class Broken:
+        def get_collection(self, *_a, **_k):  # noqa: ANN202
+            raise RuntimeError("disk I/O error")
+
+    monkeypatch.setattr(VectorStore, "client", Broken())
+    with pytest.raises(StorageError, match="disk I/O error"):
+        store.count("rb_t")
+    with pytest.raises(StorageError, match="disk I/O error"):
+        store.delete_document("rb_t", "A")

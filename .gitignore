@@ -17,7 +17,6 @@ htmlcov/
 
 # Node
 node_modules/
-frontend/dist/
 
 # OS / editors
 .DS_Store
@@ -25,12 +24,11 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Local databases / generated vector data / model caches (also covered by data/)
+# Local databases and vector data outside data/
 *.db
 *.sqlite
 *.sqlite3
 chroma/
-backend/data/
 
 # Build outputs, caches, logs, temp
 dist/
@@ -58,5 +56,4 @@ coverage/
 .ipynb_checkpoints/
 .venv*/
 venv/
-node_modules/.vite/
 npm-debug.log*

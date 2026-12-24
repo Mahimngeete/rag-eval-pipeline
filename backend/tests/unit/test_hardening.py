@@ -1,7 +1,9 @@
-"""Phase 7 hardening: secret redaction, blank keys, rate-limit handling, request ids, headers."""
+"""Hardening: secret redaction, blank keys, rate-limit handling, request ids, headers."""
 
 from __future__ import annotations
 
+import csv
+import io
 import json
 import logging
 from types import SimpleNamespace
@@ -12,11 +14,13 @@ import pytest
 import structlog
 from fastapi.testclient import TestClient
 from google.genai import errors as genai_errors
+from pydantic import ValidationError
 
 from app.core import secrets
 from app.core.config import Settings
 from app.core.errors import ProviderError, RateLimitedError
 from app.core.retry import RetryPolicy, TransientProviderError, call_with_retry, rate_limit_hints
+from app.services.experiments.reports import results_csv
 from app.services.generation.base import Message
 from app.services.generation.providers import GeminiLLM, GroqLLM
 from app.services.jobs.runner import JobRunner
@@ -109,6 +113,7 @@ def test_blank_key_in_env_file_shows_as_not_configured(tmp_path, settings):
         env="test",
         data_dir=settings.data_dir,
         config_dir=settings.config_dir,
+        allowed_hosts=settings.allowed_hosts,
         jobs_inline=True,
         enabled_embedding_providers=[],
         enabled_llm_providers=["groq", "gemini"],
@@ -313,3 +318,51 @@ def test_error_envelope_redacts_secrets(settings):
     text = json.dumps(body)
     assert FAKE_SECRET not in text and FAKE_GROQ_KEY not in text
     assert body["error"]["message"] == "upstream said ***"
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"max_retries": 0},
+        {"index_batch_size": 0},
+        {"local_embedding_batch_size": 0},
+        {"job_workers": 0},
+        {"max_upload_mb": 0},
+        {"request_timeout_s": 0},
+    ],
+)
+def test_settings_that_cannot_work_are_rejected_at_startup(bad):
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None, **bad)
+
+
+def test_unknown_host_header_is_rejected(client):
+    """DNS rebinding: a foreign domain that resolves to this computer must not reach the API."""
+    assert client.get("/api/health").status_code == 200
+    assert client.get("/api/health", headers={"host": "evil.example"}).status_code == 400
+
+
+def test_default_hosts_are_local_only():
+    assert Settings(_env_file=None).allowed_hosts == ["localhost", "127.0.0.1"]
+
+
+def test_csv_text_cells_cannot_become_spreadsheet_formulas():
+    row = {
+        "question_id": "1",
+        "question": {"question": "=HYPERLINK(1)", "external_id": "q-1"},
+        "retrieval_metrics": {"values": {"hit@1": 1.0}},
+        "answer_metrics": {},
+        "execution_status": "ok",
+        "error": None,
+        "answer_status": "grounded",
+        "refusal": None,
+        "generated_answer": "@SUM(1)",
+        "reference_answer": "5 days",
+        "latency": {},
+        "token_usage": {},
+        "failure_tags": [],
+    }
+    (out,) = csv.DictReader(io.StringIO(results_csv([row], [1])))
+    assert out["question"] == "'=HYPERLINK(1)" and out["generated_answer"] == "'@SUM(1)"
+    assert out["external_id"] == "q-1" and out["reference_answer"] == "5 days"
+    assert out["hit@1"] == "1.0"

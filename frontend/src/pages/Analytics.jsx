@@ -1,5 +1,4 @@
-import { useSearchParams } from "react-router-dom";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import Comparison from "../components/analytics/Comparison";
 import RunOverview from "../components/analytics/RunOverview";
 import { Button } from "../components/ui/controls";

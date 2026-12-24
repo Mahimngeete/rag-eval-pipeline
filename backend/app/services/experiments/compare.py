@@ -30,7 +30,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.errors import ConflictError, ValidationFailedError
-from app.db.models import EvaluationResult, EvaluationRun, Experiment
+from app.db.models import EvaluationResult, Experiment
 from app.services.evaluation.aggregate import (
     BOOTSTRAP_SAMPLES,
     BOOTSTRAP_SEED,
@@ -323,11 +323,3 @@ def compare_runs(
         "metrics": metrics,
         "questions": questions,
     }
-
-
-def latest_finished_run(session: Session, experiment_id: str) -> EvaluationRun | None:
-    return session.scalar(
-        select(EvaluationRun)
-        .where(EvaluationRun.experiment_id == experiment_id, EvaluationRun.status.in_(FINISHED_RUN))
-        .order_by(EvaluationRun.created_at.desc())
-    )

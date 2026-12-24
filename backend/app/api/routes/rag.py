@@ -13,6 +13,7 @@ from app.api.deps import (
     get_vector_store,
 )
 from app.core.config import AppConfig, get_app_config
+from app.core.errors import ValidationFailedError
 from app.db.models import ChatMessage, ChatSession
 from app.db.session import get_session
 from app.schemas.rag import (
@@ -36,23 +37,13 @@ router = APIRouter(tags=["rag"])
 def _configs(cfg: AppConfig, req: AnswerRequest):  # noqa: ANN202
     retrieval = resolve_retrieval_config(
         cfg.presets,
-        req.retrieval.model_dump(exclude_none=True) | _keep_nulls(req.retrieval),
+        req.retrieval.overrides(),
         cfg.models.defaults.get("reranker"),
     )
     generation = resolve_generation_config(
         cfg.presets, req.generation.model_dump(exclude_none=True), cfg.models.defaults.get("llm")
     )
     return retrieval, generation
-
-
-def _keep_nulls(r: Any) -> dict[str, Any]:
-    """Explicit nulls that mean something: no threshold, all documents."""
-    sent = r.model_fields_set
-    return {
-        k: None
-        for k in ("similarity_threshold", "document_ids")
-        if k in sent and getattr(r, k) is None
-    }
 
 
 @router.get("/rag/options", response_model=RagOptions)
@@ -67,7 +58,7 @@ def rag_options(
         defaults_g: dict[str, Any] = resolve_generation_config(
             cfg.presets, None, cfg.models.defaults.get("llm")
         ).model_dump()
-    except Exception:  # noqa: BLE001 - no default LLM configured
+    except ValidationFailedError:  # no usable default LLM configured
         defaults_g = {}
     return RagOptions(
         defaults={"retrieval": defaults_r.model_dump(), "generation": defaults_g},
@@ -90,7 +81,7 @@ def search(
     """Retrieval only (no LLM): ranked chunks with every score and a per-stage trace."""
     config = resolve_retrieval_config(
         cfg.presets,
-        req.retrieval.model_dump(exclude_none=True) | _keep_nulls(req.retrieval),
+        req.retrieval.overrides(),
         cfg.models.defaults.get("reranker"),
     )
     return retrieve(

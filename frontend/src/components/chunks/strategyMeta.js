@@ -7,6 +7,12 @@ export const STRATEGY_COLOR = {
   semantic: "var(--color-series-3)",
 };
 
+/** Strips UI-only keys before sending params to the API. */
+export function toApiParams(value) {
+  const { _separatorsText, ...rest } = value;
+  return rest;
+}
+
 /** Shared histogram bins so the three columns are directly comparable. */
 export function buildBins(previews, binCount = 12) {
   const sizes = previews.flatMap((p) => p?.chunks.map((c) => c.char_count) ?? []);

@@ -38,7 +38,7 @@ def classify_refusal(question_type: str, answer_status: str) -> dict[str, Any]:
     return {
         "refused": refused,
         # "model": the generator said it could not answer; "system": the pipeline withheld an
-        # answer that cited no retrieved source (see Phase 4 grounding rules).
+        # answer that cited no retrieved source (see services/rag/pipeline.py).
         "refused_by": None
         if not refused
         else ("model" if answer_status == "insufficient_context" else "system"),

@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from typing import Any
 
 import structlog
+from chromadb.errors import NotFoundError as CollectionNotFoundError
 
 from app.core.errors import StorageError
 from app.services.embeddings.base import EmbeddingDimensionError
@@ -116,7 +117,7 @@ class VectorStore:
         def delete() -> None:
             try:
                 col = self.client.get_collection(collection, embedding_function=None)
-            except Exception:
+            except CollectionNotFoundError:
                 return  # collection never created: nothing to delete
             col.delete(where={"document_id": document_id})
 
@@ -126,7 +127,7 @@ class VectorStore:
         def count() -> int:
             try:
                 col = self.client.get_collection(collection, embedding_function=None)
-            except Exception:
+            except CollectionNotFoundError:
                 return 0
             if document_id is None:
                 return col.count()
@@ -181,8 +182,7 @@ class VectorStore:
         def drop() -> None:
             try:
                 self.client.delete_collection(collection)
-            except Exception as exc:
-                if "does not exist" not in str(exc).lower():
-                    raise
+            except CollectionNotFoundError:
+                return  # already gone
 
         self._wrap("drop", drop)

@@ -14,6 +14,13 @@ QuestionType = Literal["answerable", "out_of_scope", "insufficient_evidence", "c
 EXPECTS_REFUSAL = ("out_of_scope", "insufficient_evidence")
 
 
+def require_name(v: str | None) -> str:
+    """Leaving ``name`` out of an update keeps it; sending null is an error, not a rename."""
+    if v is None:
+        raise ValueError("name cannot be null")
+    return v
+
+
 class RelevantRef(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -96,6 +103,11 @@ class DatasetUpdate(BaseModel):
 
     name: str | None = Field(default=None, min_length=1, max_length=255)
     description: str | None = Field(default=None, max_length=4000)
+
+    @field_validator("name")
+    @classmethod
+    def _name_not_null(cls, v: str | None) -> str:
+        return require_name(v)
 
 
 class DatasetSummary(BaseModel):
@@ -238,6 +250,11 @@ class ExperimentUpdate(BaseModel):
 
     name: str | None = Field(default=None, min_length=1, max_length=255)
     description: str | None = Field(default=None, max_length=4000)
+
+    @field_validator("name")
+    @classmethod
+    def _name_not_null(cls, v: str | None) -> str:
+        return require_name(v)
 
 
 class CompareRequest(BaseModel):

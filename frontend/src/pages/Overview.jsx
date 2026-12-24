@@ -4,7 +4,7 @@ import ProvenanceBadge from "../components/ui/ProvenanceBadge";
 import { Badge, Card, EmptyState, ErrorState, PageHeader, Spinner, StatTile } from "../components/ui/primitives";
 import { useHealth } from "../hooks/useBackend";
 import { useOverview, useProviders } from "../hooks/useSettings";
-import { formatDate, formatNumber } from "../lib/format";
+import { COMPONENT_LABEL, formatDate, formatNumber } from "../lib/format";
 import { RUN_STATUS, SERIES, fmt, fmtCI } from "../lib/metrics";
 
 // Colour follows the retrieval variant (fixed order), never its position in the chart.
@@ -155,7 +155,6 @@ function RetrievalOverview({ ov }) {
   );
 }
 
-const COMPONENT_LABEL = { database: "Database (SQLite)", vector_store: "Vector store (ChromaDB)" };
 
 function HealthPanel({ health, providers }) {
   return (

@@ -17,63 +17,20 @@ from __future__ import annotations
 import time
 from typing import Any
 
-import httpx
-import structlog
-
 from app.core.errors import ProviderError, ProviderNotConfiguredError
 from app.core.rate_limit import RateLimiter
-from app.core.retry import (
-    RetryPolicy,
-    TransientProviderError,
-    call_with_retry,
-    rate_limit_hints,
-)
+from app.core.retry import RetryPolicy, TransientProviderError, call_with_retry
 from app.core.secrets import redact
 from app.services.generation.base import LLMProvider, LLMResponse, Message, TokenUsage
-
-log = structlog.get_logger(__name__)
-
-TRANSIENT_STATUS = {408, 409, 429, 500, 502, 503, 504}
-PERMANENT_CODES = {
-    400: "provider_bad_request",
-    401: "provider_auth_error",
-    403: "provider_auth_error",
-    404: "model_not_found",
-    413: "provider_request_too_large",
-    422: "provider_bad_request",
-}
+from app.services.providers.errors import (
+    retry_after_from,
+    status_error,
+    translate_gemini_error,
+)
 
 
 class EmptyCompletionError(ProviderError):
     code = "empty_completion"
-
-
-def retry_after_from(response: Any) -> float | None:
-    headers = getattr(response, "headers", None) or {}
-    try:
-        value = headers.get("retry-after")
-        return float(value) if value is not None else None
-    except (TypeError, ValueError):
-        return None
-
-
-def status_error(provider: str, status: int, message: str, retry_after: float | None) -> Exception:
-    message = redact(message)
-    if status in TRANSIENT_STATUS:
-        hinted, daily = rate_limit_hints(message) if status == 429 else (None, False)
-        return TransientProviderError(
-            f"{provider} HTTP {status}: {message}",
-            rate_limited=status == 429,
-            retry_after=retry_after if retry_after is not None else hinted,
-            quota_exhausted=daily,
-        )
-    code = PERMANENT_CODES.get(status, "provider_error")
-    hint = " - check the API key" if code == "provider_auth_error" else ""
-    return ProviderError(
-        f"{provider} rejected the request (HTTP {status}){hint}: {message}",
-        code=code,
-        details={"provider": provider, "status": status},
-    )
 
 
 class _BaseLLM(LLMProvider):
@@ -218,7 +175,6 @@ class GeminiLLM(_BaseLLM):
         self._client = client
 
     def _call(self, messages, temperature, max_tokens, json_mode) -> LLMResponse:  # noqa: ANN001
-        from google.genai import errors as genai_errors
         from google.genai import types
 
         system = "\n\n".join(m.content for m in messages if m.role == "system") or None
@@ -244,14 +200,8 @@ class GeminiLLM(_BaseLLM):
             resp = self._client.models.generate_content(
                 model=self.model, contents=contents, config=types.GenerateContentConfig(**cfg)
             )
-        except genai_errors.APIError as exc:
-            status = int(getattr(exc, "code", 0) or 0)
-            message = getattr(exc, "message", None) or str(exc)
-            raise status_error("Gemini", status, message, retry_after_from(exc.response)) from exc
-        except (httpx.TimeoutException, TimeoutError) as exc:
-            raise TransientProviderError(redact(f"Gemini request timed out: {exc}")) from exc
-        except (httpx.TransportError, ConnectionError) as exc:
-            raise TransientProviderError(redact(f"Gemini connection error: {exc}")) from exc
+        except Exception as exc:
+            raise translate_gemini_error(exc) from exc
         latency = (time.perf_counter() - t0) * 1000
         text = _gemini_text(resp)
         candidates = getattr(resp, "candidates", None) or []

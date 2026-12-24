@@ -1,30 +1,6 @@
 import { useEffect, useRef } from "react";
 import { formatPages } from "../../lib/format";
-
-/**
- * Renders the source pages a chunk comes from, highlighting the chunk's exact
- * character range. Offsets are those of the backend's joined document text, and each
- * page reports its [char_start, char_end) span in that text, so the mapping is exact.
- * Overlap with the previous/next chunk is shaded so overlap settings are visible.
- */
-export function segmentPage(page, chunk, prev, next) {
-  const ps = page.char_start;
-  const pe = page.char_end;
-  const cuts = new Set([ps, pe]);
-  for (const x of [chunk.char_start, chunk.char_end, prev?.char_end, next?.char_start]) {
-    if (x != null && x > ps && x < pe) cuts.add(x);
-  }
-  const points = [...cuts].sort((a, b) => a - b);
-  const segs = [];
-  for (let i = 0; i < points.length - 1; i++) {
-    const a = points[i];
-    const b = points[i + 1];
-    const inChunk = a >= chunk.char_start && b <= chunk.char_end;
-    const overlap = inChunk && ((prev && a < prev.char_end) || (next && b > next.char_start));
-    segs.push({ text: page.clean_text.slice(a - ps, b - ps), kind: inChunk ? (overlap ? "overlap" : "chunk") : "context" });
-  }
-  return segs;
-}
+import { segmentPage } from "./segmentPage";
 
 const KIND = {
   chunk: "bg-accent/20 text-fg rounded-sm",
@@ -48,6 +24,12 @@ function MissingPage({ page }) {
   );
 }
 
+/**
+ * Renders the source pages a chunk comes from, highlighting the chunk's exact
+ * character range. Offsets are those of the backend's joined document text, and each
+ * page reports its [char_start, char_end) span in that text, so the mapping is exact.
+ * Overlap with the previous/next chunk is shaded so overlap settings are visible.
+ */
 export default function SourcePreview({ pagesData, chunk, prev, next, strategyLabel, showAll = false }) {
   const markRef = useRef(null);
   useEffect(() => {

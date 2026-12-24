@@ -3,10 +3,10 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import JSON, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import JSON, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.db.base import Base, new_id, utcnow
+from app.db.base import Base, UTCDateTime, new_id, utcnow
 
 
 class ChatSession(Base):
@@ -17,7 +17,7 @@ class ChatSession(Base):
     document_ids: Mapped[list[str]] = mapped_column(JSON, default=list)
     configuration: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     index_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
 
     messages: Mapped[list[ChatMessage]] = relationship(
         back_populates="session", cascade="all, delete-orphan", order_by="ChatMessage.id"
@@ -41,6 +41,6 @@ class ChatMessage(Base):
     # (rewrite, retrieval snapshot, context, generation, citations, usage, timings).
     status: Mapped[str | None] = mapped_column(String(32), nullable=True)
     trace: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, server_default="{}")
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
 
     session: Mapped[ChatSession] = relationship(back_populates="messages")

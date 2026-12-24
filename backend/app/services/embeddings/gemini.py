@@ -15,18 +15,9 @@ from __future__ import annotations
 
 from typing import Any
 
-import httpx
-import structlog
-
-from app.core.errors import ProviderError, ProviderNotConfiguredError
+from app.core.errors import ProviderNotConfiguredError
 from app.core.rate_limit import RateLimiter
-from app.core.retry import (
-    RetryPolicy,
-    TransientProviderError,
-    call_with_retry,
-    rate_limit_hints,
-)
-from app.core.secrets import redact
+from app.core.retry import RetryPolicy, call_with_retry
 from app.services.embeddings.base import (
     EmbeddingProvider,
     EmbeddingSpec,
@@ -35,54 +26,7 @@ from app.services.embeddings.base import (
     l2_normalize,
     validate_vectors,
 )
-
-log = structlog.get_logger(__name__)
-
-_TRANSIENT_STATUS = {408, 429, 500, 502, 503, 504}
-_PERMANENT_CODES = {
-    400: "provider_bad_request",
-    401: "provider_auth_error",
-    403: "provider_auth_error",
-    404: "model_not_found",
-}
-
-
-def _retry_after(exc: Any) -> float | None:
-    resp = getattr(exc, "response", None)
-    headers = getattr(resp, "headers", None) or {}
-    try:
-        value = headers.get("retry-after") or headers.get("Retry-After")
-        return float(value) if value is not None else None
-    except (TypeError, ValueError):
-        return None
-
-
-def translate_gemini_error(exc: Exception) -> Exception:
-    """Map SDK / transport exceptions to retryable or permanent errors."""
-    from google.genai import errors as genai_errors
-
-    if isinstance(exc, genai_errors.APIError):
-        code = int(getattr(exc, "code", 0) or 0)
-        msg = redact(getattr(exc, "message", None) or str(exc))
-        if code in _TRANSIENT_STATUS:
-            hinted, daily = rate_limit_hints(msg) if code == 429 else (None, False)
-            header = _retry_after(exc)
-            return TransientProviderError(
-                f"Gemini HTTP {code}: {msg}",
-                rate_limited=code == 429,
-                retry_after=header if header is not None else hinted,
-                quota_exhausted=daily,
-            )
-        return ProviderError(
-            f"Gemini rejected the request (HTTP {code}): {msg}",
-            code=_PERMANENT_CODES.get(code, "provider_error"),
-            details={"status": code},
-        )
-    if isinstance(exc, httpx.TimeoutException | TimeoutError):
-        return TransientProviderError(redact(f"Gemini request timed out: {exc}"))
-    if isinstance(exc, httpx.TransportError | ConnectionError):
-        return TransientProviderError(redact(f"Gemini connection error: {exc}"))
-    return exc
+from app.services.providers.errors import translate_gemini_error
 
 
 class GeminiEmbeddingProvider(EmbeddingProvider):

@@ -26,6 +26,16 @@ class RetrievalOverrides(BaseModel):
     document_ids: list[str] | None = Field(None, max_length=1000)
     rerank: RerankOverrides | None = None
 
+    def overrides(self) -> dict[str, Any]:
+        """The fields to change. An explicit null is kept only where it means something:
+        no similarity threshold, or all documents."""
+        nulls = {
+            k: None
+            for k in ("similarity_threshold", "document_ids")
+            if k in self.model_fields_set and getattr(self, k) is None
+        }
+        return self.model_dump(exclude_none=True) | nulls
+
 
 class GenerationOverrides(BaseModel):
     provider: str | None = Field(None, examples=["groq"])

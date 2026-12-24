@@ -174,14 +174,14 @@ def delete_question(
 
 
 @router.post("/datasets/{dataset_id}/import", response_model=ImportReport)
-async def import_dataset(
+def import_dataset(
     dataset_id: str,
     file: UploadFile = File(...),
     dry_run: bool = Query(False),
     session: Session = Depends(get_session),
 ) -> ImportReport:
     ds = ds_service.get_dataset_or_404(session, dataset_id)
-    raw = await file.read(ds_service.MAX_IMPORT_BYTES + 1)
+    raw = file.file.read(ds_service.MAX_IMPORT_BYTES + 1)
     report = ds_service.import_questions(
         session, ds, raw, file.filename or "upload", dry_run=dry_run
     )

@@ -196,6 +196,7 @@ export default function DocumentDetail() {
         }
       >
         This permanently removes the file, its extracted pages, chunks and its vectors in every index.
+        {del.error && <ErrorState error={del.error} />}
       </ConfirmDialog>
     </>
   );

@@ -4,7 +4,7 @@ import ImportPanel from "../components/evaluation/ImportPanel";
 import QuestionForm from "../components/evaluation/QuestionForm";
 import { Button, ConfirmDialog, Field, Select, TextInput } from "../components/ui/controls";
 import { Badge, Card, EmptyState, ErrorState, PageHeader, Spinner, StatTile } from "../components/ui/primitives";
-import { useDocuments } from "../hooks/useDocuments";
+import { USABLE, useDocuments } from "../hooks/useDocuments";
 import { useCreateDataset, useDataset, useDatasets, useDeleteDataset, useDeleteQuestion } from "../hooks/useEvaluation";
 import { api } from "../api/client";
 import { formatDate } from "../lib/format";
@@ -95,7 +95,7 @@ function DatasetDetail({ id, onDeleted }) {
   const docs = Object.fromEntries(documents.map((d) => [d.id, d.filename]));
   const s = ds.stats;
   const questions = ds.questions.filter((q) => !typeFilter || q.question_type === typeFilter);
-  const usable = documents.filter((d) => ["processed", "processed_with_warnings"].includes(d.status));
+  const usable = documents.filter((d) => USABLE.has(d.status));
 
   return (
     <div className="space-y-4">

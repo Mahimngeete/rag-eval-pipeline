@@ -24,6 +24,7 @@ def live_client(tmp_path_factory):
     from app.main import create_app
 
     s = Settings(
+        allowed_hosts=["testserver"],
         env="test",
         data_dir=tmp_path_factory.mktemp("live") / "data",
         config_dir=REPO_ROOT / "configs",

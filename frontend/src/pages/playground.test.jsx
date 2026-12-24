@@ -3,7 +3,7 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { api } from "../api/client";
-import { ThemeProvider } from "../context/ThemeContext";
+import { ThemeProvider } from "../context/ThemeProvider";
 import Playground from "./Playground";
 
 vi.mock("../api/client", () => ({
@@ -116,6 +116,18 @@ async function askQuestion(text = "How long does that take?") {
 }
 
 describe("RAG Playground", () => {
+  it("shows why a stored conversation could not be loaded or deleted", async () => {
+    api.chatSessions.mockResolvedValue([{ id: "s9", title: "Old chat" }]);
+    api.chatSession.mockRejectedValue(new Error("Conversation could not be read"));
+    api.deleteChat.mockRejectedValue(new Error("Database is locked"));
+    renderPlayground();
+    const option = await screen.findByRole("option", { name: "Old chat" });
+    fireEvent.change(option.closest("select"), { target: { value: "s9" } });
+    expect(await screen.findByText("Conversation could not be read")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Delete" }));
+    expect(await screen.findByText("Database is locked")).toBeInTheDocument();
+  });
+
   it("sends the configured pipeline (defaults from the server) and shows a cited answer", async () => {
     stubConversation(trace());
     renderPlayground();

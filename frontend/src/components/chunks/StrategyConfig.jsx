@@ -1,3 +1,4 @@
+import { splitRef } from "../../lib/modelRef";
 import { Field, NumberInput, Select, TextInput } from "../ui/controls";
 
 /** Escape separators for editing: newline -> \n, tab -> \t, so they are visible. */
@@ -50,10 +51,7 @@ function SemanticFields({ value, onChange, embeddingOptions }) {
         <Field label="Embedding model">
           <Select
             value={embKey}
-            onChange={(k) => {
-              const [provider, ...rest] = k.split("/");
-              onChange({ ...value, embedding: { provider, model: rest.join("/") } });
-            }}
+            onChange={(ref) => onChange({ ...value, embedding: splitRef(ref) })}
             options={embeddingOptions}
           />
         </Field>
@@ -83,12 +81,6 @@ function SemanticFields({ value, onChange, embeddingOptions }) {
       </Field>
     </div>
   );
-}
-
-/** Strips UI-only keys before sending params to the API. */
-export function toApiParams(value) {
-  const { _separatorsText, ...rest } = value;
-  return rest;
 }
 
 export default function StrategyConfig({ strategy, value, onChange, embeddingOptions }) {

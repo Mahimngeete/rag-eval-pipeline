@@ -59,7 +59,7 @@ class IndexRequestResponse(BaseModel):
 
 
 class IndexSummaryOut(IndexConfigOut):
-    """For embedding comparison (PRD 4.11)."""
+    """Index configuration plus the measurements used to compare embedding models."""
 
     documents_indexed: int
     documents_failed: int

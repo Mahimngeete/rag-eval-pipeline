@@ -57,9 +57,3 @@ export function availableModelOptions(statuses = []) {
     .filter((p) => p.available)
     .flatMap((p) => p.models.map((m) => ({ value: `${p.provider}/${m.model}`, label: m.label ?? m.model })));
 }
-
-export function splitRef(ref) {
-  if (!ref) return { provider: null, model: null };
-  const i = ref.indexOf("/");
-  return { provider: ref.slice(0, i), model: ref.slice(i + 1) };
-}

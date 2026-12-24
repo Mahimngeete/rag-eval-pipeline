@@ -21,6 +21,7 @@ def settings(tmp_path: Path) -> Settings:
         groq_api_key=None,
         jobs_inline=True,
         max_upload_mb=2,
+        allowed_hosts=["testserver"],  # the host name TestClient sends
         # No real model providers in tests: nothing downloads, nothing calls an API.
         enabled_embedding_providers=[],
         enabled_llm_providers=[],

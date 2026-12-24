@@ -26,7 +26,14 @@ from sqlalchemy.orm import Session
 
 from app.core.errors import NotFoundError, ValidationFailedError
 from app.core.model_registry import ModelRegistry, split_ref
-from app.db.models import Chunk, Document, IndexDocument, IndexStatus, VectorIndex
+from app.db.models import (
+    Chunk,
+    Document,
+    EmbeddingConfig,
+    IndexDocument,
+    IndexStatus,
+    VectorIndex,
+)
 from app.services.embeddings.registry import EmbeddingRegistry
 from app.services.indexing.service import spec_for_index
 from app.services.retrieval.bm25 import BM25Index, tokenize
@@ -476,8 +483,6 @@ def retrieve(
 
 
 def index_embedding(session: Session, index: VectorIndex) -> tuple[str, str]:
-    from app.db.models import EmbeddingConfig
-
     ec = session.get(EmbeddingConfig, index.embedding_config_id)
     assert ec is not None
     return ec.provider, ec.model

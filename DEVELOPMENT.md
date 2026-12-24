@@ -868,6 +868,33 @@ indexed documents.
 - Gemini 3.5 Flash-Lite is **not live-verified**: the Gemini key in `.env` is still the old
   exposed key, so no Gemini requests were made.
 
+## Repository audit (2026-12-23)
+
+Bugs fixed, each with a regression test:
+- Sentence splitting re-scanned all earlier text at every sentence end (45 s for 4,000
+  sentences). It is now linear, with identical output.
+- Timestamps read from SQLite had no timezone, so browsers showed UTC as local time.
+  `UTCDateTime` (`db/base.py`) attaches it for every column; the schema is unchanged.
+- A dataset's `content_hash` changed after a reload when a question had page grades.
+- `name: null` in a dataset or experiment update returned a 500; it is now a 422.
+- Any Chroma failure was read as "collection missing"; now only that case is.
+- Two identical indexing requests at the same moment: the second gets a 409, not a 500.
+- Settings that cannot work (`RAGBENCH_MAX_RETRIES=0`, batch size 0) are refused at startup.
+- Failed document deletes, chat deletes and conversation loads now show their error.
+
+Uploads and dataset imports no longer block the event loop while they are processed.
+
+Security: unknown `Host` headers are refused (`RAGBENCH_ALLOWED_HOSTS`, against DNS rebinding);
+CSV exports neutralise cells that a spreadsheet would run as a formula; indexing errors in job
+results are redacted; the rewrite prompt neutralises delimiters like the answer prompt.
+
+Simplification: one error mapping for all API providers (`services/providers/errors.py`), one
+copy of each duplicated helper, unused code removed, `tenacity` dropped (the app has its own
+retry) and `pandas` declared (it was imported but only installed through seaborn).
+
+Known advisories without a fixed release at that date (`pip-audit`): chromadb 1.5.9 (server
+and authentication; this app uses the embedded client), orjson 3.13.0 and pillow 13.0.0.
+
 ## Pending work
 
 - Run `uv run pytest -m live` once GROQ_API_KEY / GEMINI_API_KEY are in `.env`, then a live
@@ -916,8 +943,6 @@ indexed documents.
 - First reranker use downloads/loads the cross-encoder (~46 s measured, reported as
   `reranker_load`); later calls ~0.1 s for 3 candidates on CPU.
 - Chat requests are synchronous (no streaming); a slow LLM call holds the request open.
-- Frontend ESLint reports 5 react-refresh warnings (helper exports next to components;
-  dev hot-reload only).
 - **Evaluation (Phase 5)**: the LLM judge and Groq/Gemini generation are tested with fakes,
   **not live-verified**; no live judge scores exist yet. Judge scores carry single-judge
   variance (one sample, temperature 0) and self-evaluation bias when the same model is
